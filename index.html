@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SSAL-1 Breakdown Data Collection Form</title>
+
+  <!-- Choices.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+  
+  <style>
+    body {
+      background: #e96f6f;
+      min-height: 100vh;
+      padding: 32px;
+      font-family: sans-serif;
+    }
+    .form-section {
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #374151;
+    }
+    select,
+    input[type="text"],
+    input[type="date"],
+    input[type="time"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      border: 2px solid #e02d2d;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    input[disabled] {
+      background-color: #f3f4f6;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+    }
+    .hidden {
+      display: none;
+    }
+    button {
+      padding: 10px 24px;
+      margin-right: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    button.primary {
+      background-color: #991b1b;
+      color: white;
+      transition: background-color 0.2s ease-in-out;
+    }
+    button.primary:hover {
+      background-color: #7f1d1d;
+    }
+    button.outline {
+      background-color: white;
+      color: #991b1b;
+      border: 2px solid #991b1b;
+      transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+    }
+    button.outline:hover {
+      background-color: #991b1b;
+      color: white;
+    }
+    .flex {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    h1 {
+      color: #262626;
+      font-size: 2rem;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    h2 {
+      color: #262626;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .required {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Department Selection Step -->
+  <section id="department-step" class="form-section">
+    <h1>SSAL-1</h1>
+    <p style="text-align:center; margin-bottom: 24px;">Breakdown Data Collection Form</p>
+    <label for="department">Select Department:<span class="required">*</span></label>
+    <select id="department" class="searchable" aria-required="true">
+      <option value="">Choose</option>
+      <option value="cutting-spreading">Cutting & Spreading</option>
+      <option value="sewing-jkt">Sewing Jkt</option>
+      <option value="sewing-trs">Sewing Trs</option>
+      <option value="pressing">Pressing</option>
+      <option value="utility">Utility</option>
+    </select>
+    <button class="primary" type="button" onclick="nextStep()">Next</button>
+  </section>
+
+<section id="Fabric-form" class="form-section hidden">
+  <h2>Fabric Department</h2>
+  <form id="Fabricform" onsubmit="submitForm(event)" novalidate>
+    <!-- Select Section replaced with text input -->
+    <label for="fabric-section">Enter Section <span class="required">*</span></label>
+    <input type="text" name="section" id="fabric-section" placeholder="Enter section" required />
+
+    <!-- Select Operation replaced with text input -->
+    <label for="fabric-operation">Enter Operation <span class="required">*</span></label>
+    <input type="text" name="operation" id="fabric-operation" placeholder="Enter operation" required />
+
+    <!-- Select Machine Make replaced with text input -->
+    <label for="fabric-machineMake">Enter Machine Make <span class="required">*</span></label>
+    <input type="text" name="machineMake" id="fabric-machineMake" placeholder="Enter machine make" required />
+
+    <!-- Select Model No. replaced with text input -->
+    <label for="fabric-modelNo">Enter Model No. <span class="required">*</span></label>
+    <input type="text" name="modelNo" id="fabric-modelNo" placeholder="Enter model number" required />
+
+    <!-- Asset Code remains text input -->
+    <label for="fabric-assetCode">Write Asset code. <span class="required">*</span></label>
+    <input type="text" name="assetCode" id="fabric-assetCode" placeholder="Your answer" required />
+
+    <!-- Select Root Cause replaced with text input -->
+    <label for="fabric-rootCause">Enter Root Cause <span class="required">*</span></label>
+    <input type="text" name="rootCause" id="fabric-rootCause" placeholder="Enter root cause" required />
+
+    <!-- Date remains date input -->
+    <label for="fabric-date">Choose Date <span class="required">*</span></label>
+    <input type="date" name="date" id="fabric-date" required />
+
+    <!-- Time inputs remain unchanged -->
+    <label for="fabric-breakdownStartTime">Breakdown Start Time <span class="required">*</span></label>
+    <input type="time" name="breakdownStartTime" id="fabric-breakdownStartTime" required />
+
+    <label for="fabric-repairStartTime">Repair Start Time <span class="required">*</span></label>
+    <input type="time" name="repairStartTime" id="fabric-repairStartTime" required />
+
+    <label for="fabric-repairEndTime">Repair End Time <span class="required">*</span></label>
+    <input type="time" name="repairEndTime" id="fabric-repairEndTime" required />
+
+    <!-- Total Breakdown Time remains readonly text input -->
+    <label for="fabric-totalBreakdownTime">Total Breakdown Time <span class="required">*</span></label>
+    <input type="text" name="totalBreakdownTime" id="fabric-totalBreakdownTime" placeholder="Auto-calculated" readonly required />
+
+    <!-- Select Mechanic Name replaced with text input -->
+    <label for="fabric-mechanicName">Enter Mechanic Name <span class="required">*</span></label>
+    <input type="text" name="mechanicName" id="fabric-mechanicName" placeholder="Enter mechanic name" required />
+
+    <!-- Spare Parts Consumed replaced with text input -->
+    <label for="fabric-sparePartsConsumed">Spare Parts Consumed <span class="required">*</span></label>
+    <input type="text" name="sparePartsConsumed" id="fabric-sparePartsConsumed" placeholder="Yes / No" required />
+
+    <!-- Name and Quantity of Spare Parts remains text input but is enabled now -->
+    <label for="fabric-nameOfSpareParts">Name and Quantity of Spare Parts <span class="required">*</span></label>
+    <input type="text" name="nameOfSpareParts" id="fabric-nameOfSpareParts" placeholder="Your answer" />
+
+    <!-- Remark remains text input -->
+    <label for="fabric-remark">Remark</label>
+    <input type="text" name="remark" id="fabric-remark" placeholder="Your answer" />
+
+    <div class="flex">
+      <button type="button" class="outline" onclick="backToDepartment()">Back</button>
+      <button type="submit" class="primary">Submit</button>
+    </div>
+  </form>
+</section>
+
+
+  <!-- Cutting & Spreading Form -->
+  <section id="cutting-spreading-form" class="form-section hidden">
+    <h2>Cutting & Spreading Department</h2>
+    <form id="cuttingForm" onsubmit="submitForm(event)" novalidate>
+      
+      <label for="cutting-section">Select Section <span class="required">*</span></label>
+<select name="section" id="cutting-section" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="bulk-cutting">Bulk Cutting</option>
+  <option value="mtm-cutting">MTM Cutting</option>
+  <option value="fabric">Fabric</option>
+</select>
+
+
+      <label for="cutting-operation">Select Operation <span class="required">*</span></label>
+<select name="operation" id="cutting-operation" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="cnc-cutting">CNC Cutting</option>
+  <option value="fusing">Fusing</option>
+  <option value="spreading">Spreading</option>
+  <option value="bandknife-cutting">BandKnife Cutting</option>
+  <option value="manual-cutting">Manual Cutting</option>
+  <option value="pattern-cutting">Pattern Cutting</option>
+  <option value="fabric-inspection">Fabric Inspection</option>
+  <option value="pinning">Pinning</option>
+</select>
+
+
+      <label for="cutting-machineMake">Select Machine Make <span class="required">*</span></label>
+<select name="machineMake" id="cutting-machineMake" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="gerber">Gerber</option>
+  <option value="morgan">Morgan</option>
+  <option value="assyst-bullmer">Assyst Bullmer</option>
+  <option value="vector">Vector</option>
+  <option value="ruizhou">Ruizhou</option>
+  <option value="eastman">Eastman</option>
+  <option value="ruk-system">Ruk System</option>
+  <option value="jingwei">Jingwei</option>
+  <option value="ramson">Ramson</option>
+  <option value="weishi">Weishi</option>
+  <option value="ima">IMA</option>
+  <option value="mayer">Mayer</option>
+  <option value="macpi">Macpi</option>
+  <option value="reliant">Reliant</option>
+  <option value="veith">Veith</option>
+  <option value="dcs">DCS</option>
+  <option value="orbitto">Orbitto</option>
+  <option value="cutex">Cutex</option>
+  <option value="robby">Robby</option>
+  <option value="sunstar">Sunstar</option>
+  <option value="lovia">Lovia</option>
+</select>
+
+
+      <label for="cutting-modelNo">Select Model No. <span class="required">*</span></label>
+<select name="modelNo" id="cutting-modelNo" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="fr101">FR101</option>
+  <option value="ybj-180b">YBJ-180B</option>
+  <option value="ybj-180">YBJ-180</option>
+  <option value="2006">2006</option>
+  <option value="848101808">848101808</option>
+  <option value="rps-e4-1400">RPS-E4-1400</option>
+  <option value="331">331</option>
+  <option value="coolstream-1-6b">Coolstream 1.6B</option>
+  <option value="nhj-q1400b">NHJ-Q1400B</option>
+  <option value="ex-1000">EX-1000</option>
+  <option value="dcs-1500">DCS-1500</option>
+  <option value="acuplot-320">Acuplot-320</option>
+  <option value="tbc-55">TBC-55</option>
+  <option value="s-3000">S-3000</option>
+  <option value="7002">7002</option>
+  <option value="gtxl">GTXL</option>
+  <option value="hhj-9-1400b">HHJ-9-1400B</option>
+  <option value="5040130">5040130</option>
+  <option value="gt-7250">GT-7250</option>
+  <option value="504-10-180-07">504-10-180-07</option>
+  <option value="lv-2000">LV-2000</option>
+  <option value="a1105-h">A1105-H</option>
+  <option value="rf101">RF101</option>
+  <option value="rj-mcc03-2518s">RJ MCC03-2518S</option>
+  <option value="mcc05-12090">MCC05-12090</option>
+  <option value="rzgtc12009">RZGTC12009</option>
+  <option value="ic-1873a">IC-1873A</option>
+  <option value="nhj-q9900b">NHJ-Q9900B</option>
+  <option value="km-506">KM-506</option>
+  <option value="ysj-z-2000a">YSJ-Z-2000A</option>
+  <option value="sy-101-tt-180l">SY-101-TT-180L</option>
+  <option value="sy-101-tt-160l">SY-101-TT-160L</option>
+  <option value="1250s">1250S</option>
+  <option value="ec-900n">EC-900N</option>
+</select>
+
+
+      <label for="cutting-assetCode">Write Asset code. <span class="required">*</span></label>
+      <input type="text" name="assetCode" id="cutting-assetCode" placeholder="Your answer" required />
+
+      <label for="cutting-problemdescription">Write Problem Description. <span class="required">*</span></label>
+      <input type="text" name="problemDescription" id="cutting-problemdescription" placeholder="Your answer" required />
+
+      <label for="cutting-rootCause">Select Root Cause <span class="required">*</span></label>
+<select name="rootCause" id="cutting-rootCause" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="inner-assy-rollers-wearout">Inner Assy Rollers Wear Out</option>
+  <option value="x1-motor-problem">X-1 Motor Problem</option>
+  <option value="x2-motor-problem">X-2 Motor Problem</option>
+  <option value="y-motor-problem">Y Motor Problem</option>
+  <option value="c-motor-problem">C Motor Problem</option>
+  <option value="drill-motor-problem">Drill Motor Problem</option>
+  <option value="vacuum-motor-problem">Vacuum Motor Problem</option>
+  <option value="vfd-problem">VFD Problem</option>
+  <option value="voltage-problem">Voltage Problem</option>
+  <option value="5v-problem">5V Problem</option>
+  <option value="power-supply-problem">Power Supply Problem</option>
+  <option value="bite-encoder-adjustment">Bite Encoder Value Adjustment</option>
+  <option value="bowl-shaft-wearout">Bowl Shaft Wear Out</option>
+  <option value="bowl-roller-wearout">Bowl Roller Wear Out</option>
+  <option value="knife-guide-wearout">Knife Guide Wear Out</option>
+  <option value="c-motor-encoder-connector-problem">C-Motor Encoder Connector Problem</option>
+  <option value="network-card-problem">Network Card Problem</option>
+  <option value="network-switch-problem">Network Switch Problem</option>
+  <option value="knife-width-problem">Knife Width Problem</option>
+  <option value="bcc-board-problem">BCC Board Problem</option>
+  <option value="mcc-problem">MCC Problem</option>
+  <option value="transition-board-problem">Transition Board Problem</option>
+  <option value="bcc-to-transition-cable-problem">BCC to Transition Cable Problem</option>
+  <option value="head-to-bcc-cable-problem">Head Transition to BCC Cable Problem</option>
+  <option value="knife-switch-problem">Knife Switch Problem</option>
+  <option value="joystick-problem">Joystick Problem</option>
+  <option value="knife-motor-problem">Knife Motor Problem</option>
+  <option value="x1-pulley-wearout">X1 Pulley Wear Out</option>
+  <option value="x2-pulley-wearout">X2 Pulley Wear Out</option>
+  <option value="y-pulley-problem">Y Pulley Problem</option>
+  <option value="x1-gearbox-problem">X1 Gearbox Problem</option>
+  <option value="x2-gearbox-problem">X2 Gearbox Problem</option>
+  <option value="y-gearbox-problem">Y Gearbox Problem</option>
+  <option value="laser-light-problem">Laser Light Problem</option>
+  <option value="ctot-drive-board-problem">CTOT Drive Board Problem</option>
+  <option value="lateral-drive-board-problem">Lateral Drive Board Problem</option>
+  <option value="lateral-wheel-chain-broken">Lateral Wheel Chain Broken</option>
+  <option value="lateral-wheel-bearing-damage">Lateral Wheel Bearing Damage</option>
+  <option value="ctot-chain-problem">CTOT Chain Problem</option>
+  <option value="ctot-shaft-problem">CTOT Shaft Problem</option>
+  <option value="grinding-stone-wearout">Grinding Stone Worn Out</option>
+  <option value="replace-arm">Replace the Arm</option>
+  <option value="wifi-not-connected">Wi-Fi Not Connected</option>
+  <option value="knife-wearout">Knife Wear Out</option>
+  <option value="wifi-problem">Wi-Fi Problem</option>
+  <option value="lan-cable-fault">LAN Cable Fault</option>
+  <option value="pinion-shaft-key-wearout">Pinion Shaft Inside Key Wear Out</option>
+  <option value="knife-change">Knife Change</option>
+  <option value="power-off">Power Off</option>
+  <option value="motor-shaft-pin-cut">Motor Shaft Inside Pin Cut</option>
+  <option value="network-problem">Network Problem</option>
+  <option value="ctot-inside-go-to-fabric">CTOT Inside Go to Fabric</option>
+  <option value="tub-inside-bristle-removed">Tub Inside Bristle Removed</option>
+  <option value="clutch-shoe-problem">Clutch Shoe Problem</option>
+  <option value="low-voltage">Low Voltage</option>
+  <option value="x2-motor-pulley-wearout">X2 Motor Pulley Wear Out</option>
+  <option value="comm-drop-mcc-board">Communication Drop Between MCC Board</option>
+  <option value="reset-mcc-board">Reset the MCC Board</option>
+  <option value="cpu-communication-problem">CPU Not Supporting Communication</option>
+  <option value="joystick-change">Change the Joystick</option>
+  <option value="spring-cable-damage">Spring Cable Damage</option>
+  <option value="drill-not-down">Drill Not Down</option>
+  <option value="fix-belt">Fix the Belt</option>
+  <option value="cylinder-air-leakage">Cylinder Inside Air Leakage</option>
+  <option value="motor-bearing-problem">Motor Bearing Problem</option>
+  <option value="ki-sensor-not-read">KI Sensor Not Read</option>
+  <option value="ki-sensor-dust">KI Sensor Inside Dust</option>
+  <option value="limit-switch-problem">Limit Switch Problem</option>
+  <option value="air-not-supplied">Air Not Supplied</option>
+  <option value="vacuum-low">Vacuum Low</option>
+  <option value="motor-burnt">Motor Burnt, Replaced</option>
+  <option value="change-new-orings">Change New O-Ring</option>
+  <option value="change-new-knife">Change New Knife</option>
+  <option value="bowl-screw-wearout">Bowl Screw Was Wear Out</option>
+  <option value="cable-short">Cable Short</option>
+  <option value="comm-cable-loose">Communication Cable Loose</option>
+  <option value="cpu-problem">CPU Problem</option>
+  <option value="carbon-brush-wearout">Carbon Brush Wear Out</option>
+  <option value="knife-inside-gum">Knife Inside Gum</option>
+  <option value="replace-knife">Replace the Knife</option>
+  <option value="belt-inside-fabric">Belt Inside Fabric</option>
+  <option value="filter-not-cleaning">Filter Not Cleaning</option>
+  <option value="change-new-bearing">Change New Bearing</option>
+  <option value="mcc-board-ic-problem">MCC Board Inside IC Problem</option>
+  <option value="knife-not-down">Knife Not Down</option>
+  <option value="knife-drive-problem">Knife Drive Problem</option>
+  <option value="knife-inside-thread">Knife Inside Thread</option>
+  <option value="x-motor-pulley-wearout">X Motor Pulley Wear Out</option>
+  <option value="reset-board">Reset the Board</option>
+  <option value="mcc-board-problem">MCC Board Problem</option>
+  <option value="emergency-stop">Emergency Stop</option>
+  <option value="knife-motor-bearing-out">Knife Motor Bearing Out</option>
+  <option value="change-cpu">Change the CPU</option>
+  <option value="ctot-chain-loose">CTOT Chain Loose</option>
+  <option value="voltage-drop">Voltage Drop</option>
+  <option value="motor-shaft-wearout">Motor Shaft Wear Out</option>
+  <option value="bearing-not-moving">Bearing Not Moving</option>
+  <option value="inverter-overheat">Inverter Overheat</option>
+  <option value="clutch-shoe-wearout">Clutch Shoe Wear Out</option>
+  <option value="bowl-shaft-screw-loose">Bowl Shaft Screw Loose</option>
+  <option value="vacuum-motor-overheat">Vacuum Motor Overheat</option>
+  <option value="knife-change">Knife Change</option>
+  <option value="4n32-ic-replace">4N32 IC Replace</option>
+  <option value="restart-inverter">Restart the Inverter</option>
+  <option value="knife-motor-angle-change">Knife Motor Angle Change</option>
+  <option value="limit-switch-not-working">Limit Switch Not Working</option>
+  <option value="bowl-base-wearout">Bowl Base Wear Out</option>
+  <option value="cable-removed">Cable Removed</option>
+  <option value="power-cable-removed">Power Cable Removed</option>
+  <option value="change-other-roller">Change the Other Roller</option>
+  <option value="change-encoder">Change the Encoder</option>
+  <option value="bristle-removed">Bristle Removed</option>
+  <option value="change-new-mcb">Change New MCB</option>
+</select>
+
+
+      <label for="cutting-date">Choose Date <span class="required">*</span></label>
+      <input type="date" name="date" id="cutting-date" required />
+
+      <label for="cutting-breakdownStartTime">Breakdown Start Time <span class="required">*</span></label>
+      <input type="time" name="breakdownStartTime" id="cutting-breakdownStartTime" required />
+
+      <label for="cutting-repairStartTime">Repair Start Time <span class="required">*</span></label>
+      <input type="time" name="repairStartTime" id="cutting-repairStartTime" required />
+
+      <label for="cutting-repairEndTime">Repair End Time <span class="required">*</span></label>
+      <input type="time" name="repairEndTime" id="cutting-repairEndTime" required />
+
+      <label for="cutting-breakdownenddate">Choose Breakdown End Date <span class="required">*</span></label>
+      <input type="date" name="breakdownEndDate" id="cutting-breakdownenddate" required />
+
+      <label for="cutting-totalBreakdownTime">Total Breakdown Time <span class="required">*</span></label>
+      <input type="text" name="totalBreakdownTime" id="cutting-totalBreakdownTime" placeholder="Auto-calculated" readonly required />
+
+      <label for="cutting-mechanicName">Select Mechanic Name <span class="required">*</span></label>
+<select name="mechanicName" id="cutting-mechanicName" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="basava-raju-g">Basava Raju G</option>
+  <option value="lokesh">Lokesh</option>
+  <option value="prathap-s">Prathap S</option>
+  <option value="anandkumar-s">Anandkumar S</option>
+</select>
+
+      <label for="cutting-sparePartsConsumed">Spare Parts Consumed <span class="required">*</span></label>
+      <select name="sparePartsConsumed" id="cutting-sparePartsConsumed" class="searchable" required>
+        <option value="" disabled selected>Choose</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="cutting-nameOfSpareParts">Name of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="nameOfSpareParts" id="cutting-nameOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="cutting-quantityOfSpareParts">Quantity of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="quantityOfSpareParts" id="cutting-quantityOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="cutting-remark">Remark</label>
+      <input type="text" name="remark" id="cutting-remark" placeholder="Your answer" />
+
+      <div class="flex">
+        <button type="button" class="outline" onclick="backToDepartment()">Back</button>
+        <button type="submit" class="primary">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Sewing Jkt Form -->
+  <section id="sewing-jkt-form" class="form-section hidden">
+    <h2>Sewing Jkt Department</h2>
+    <form id="sewingJktForm" onsubmit="submitForm(event)" novalidate>
+      <!-- Same fields, IDs prefixed with sewing-jkt -->
+      <label for="sewing-jkt-lineno.">Select Line No. <span class="required">*</span></label>
+<select name="lineno." id="sewing-jkt-lineno." class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="bjkt-line-1">B/Jkt line no. 1</option>
+  <option value="bjkt-line-2">B/Jkt line no. 2</option>
+  <option value="bjkt-line-3">B/Jkt line no. 3</option>
+  <option value="bjkt-line-4">B/Jkt line no. 4</option>
+  <option value="bjkt-line-5">B/Jkt line no. 5</option>
+  <option value="bjkt-line-6">B/Jkt line no. 6</option>
+  <option value="bjkt-line-7">B/Jkt line no. 7</option>
+  <option value="bulk-vest-coat">Bulk Vest Coat</option>
+  <option value="mjkt-line-1">M/Jkt line no. 1</option>
+  <option value="mjkt-line-2">M/Jkt line no. 2</option>
+  <option value="mjkt-line-3">M/Jkt line no. 3</option>
+  <option value="mjkt-line-4">M/Jkt line no. 4</option>
+  <option value="mtm-vest-coat">MTM Vest Coat</option>
+</select>
+
+
+      <label for="sewing-jkt-operation">Select Operation <span class="required">*</span></label>
+<select name="operation" id="sewing-jkt-operation" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="armhole-hemming">Armhole Hemming</option>
+  <option value="armhole-lining-close">Armhole Lining Close</option>
+  <option value="armhole-tape-attach">Armhole Tape Attach</option>
+  <option value="armhole-tape-dummy-stitch">Armhole Tape Dummy Stitch</option>
+  <option value="armhole-canvas-cut">Armhole Canvas Cut</option>
+  <option value="attach-canvas">Attach Canvas</option>
+  <option value="dart-making">Dart Making</option>
+  <option value="back-marking-manual-cutting">Back Marking & Manual Cutting</option>
+  <option value="back-panel-piping">Back Panel Piping</option>
+  <option value="basting-collar">Basting Collar</option>
+  <option value="blind-hem">Blind Hem</option>
+  <option value="block-cutting">Block Cutting</option>
+  <option value="body-basting">Body Basting</option>
+  <option value="bottom-basting">Bottom Basting</option>
+  <option value="bottom-blind-hem">Bottom Blind Hem</option>
+  <option value="bottom-front-blind-hem">Bottom Front Blind Hem</option>
+  <option value="bottom-hemming">Bottom Hemming</option>
+  <option value="bottom-press">Bottom Press</option>
+  <option value="breast-pocket-bag-close">Breast Pocket Bag Close</option>
+  <option value="breast-pocket-facing-attach-pocket-bag">Breast Pocket Facing Attach to Pocket Bag</option>
+  <option value="breast-pocket-fold-press">Breast Pocket Fold & Press</option>
+  <option value="breast-pocket-notch-turn-press">Breast Pocket Notch, Turn & Press</option>
+  <option value="breast-pocket-ts">Breast Pocket T/S</option>
+  <option value="breast-pocket-welt">Breast Pocket Welt</option>
+  <option value="button-attach">Button Attach</option>
+  <option value="buttonhole-flower-hole">Buttonhole & Flower Hole</option>
+  <option value="buttonhole-bartack">Buttonhole Bartack</option>
+  <option value="cb-attach-lining">C/B Attach Lining</option>
+  <option value="canvas-basting">Canvas Basting</option>
+  <option value="canvas-fusing">Canvas Fusing</option>
+  <option value="canvas-preparation">Canvas Preparation</option>
+  <option value="cb-siro-set-press">CB Siro Set Press</option>
+  <option value="centre-back">Centre Back</option>
+  <option value="centre-basting">Centre Basting</option>
+  <option value="centre-vent-hemming">Centre Vent Hemming</option>
+  <option value="chest-canvas-basting">Chest Canvas Basting</option>
+  <option value="collar-attach">Collar Attach</option>
+  <option value="collar-basting">Collar Basting</option>
+  <option value="collar-blind-hem">Collar Blind Hem</option>
+  <option value="collar-cutting">Collar Cutting</option>
+  <option value="collar-hemming">Collar Hemming</option>
+  <option value="collar-lining-attach-left-armhole">Collar Lining Attach & Left Armhole</option>
+  <option value="collar-lining-zig-zag">Collar Lining Zig-Zag</option>
+  <option value="collar-marking">Collar Marking</option>
+  <option value="collar-press">Collar Press</option>
+  <option value="collar-zig-zag">Collar Zig-Zag</option>
+  <option value="company-label-attach">Company Label Attach</option>
+  <option value="cuff-close">Cuff Close</option>
+  <option value="cuff-top-press">Cuff Top Press</option>
+  <option value="dummy-stitch-buttonhole">Dummy Stitch at Buttonhole</option>
+  <option value="extra-side-lock-cut">Extra Side Lock Cut</option>
+  <option value="extra-lining-cut">Extra Lining Cut</option>
+  <option value="facing-blindhem">Facing Blindhem</option>
+  <option value="facing-press">Facing Press</option>
+  <option value="felt-collar-attach">Felt & Collar Attach</option>
+  <option value="felt-attach">Felt Attach</option>
+  <option value="felt-fullness-stitch">Felt Fullness Stitch</option>
+  <option value="final-press">Final Press</option>
+  <option value="flap-buttonhole">Flap Buttonhole</option>
+  <option value="flap-pocket-bag-attach-close">Flap Pocket Bag Attach & Close</option>
+  <option value="flap-pocket-facing-attach">Flap Pocket Facing Attach</option>
+  <option value="flap-press">Flap Press</option>
+  <option value="flap-ready">Flap Ready</option>
+  <option value="flap-trim">Flap Trim</option>
+  <option value="front-basting">Front Basting</option>
+  <option value="front-block-press">Front Block Press</option>
+  <option value="front-bottom-basting">Front Bottom Basting</option>
+  <option value="front-edge-blind-hem">Front Edge Blind Hem</option>
+  <option value="front-edge-cut-basting-open">Front Edge Cut & Basting Open</option>
+  <option value="front-edge-fusing">Front Edge Fusing</option>
+  <option value="front-edge-fusing-buttonhole-marking">Front Edge Fusing & Buttonhole Marking</option>
+  <option value="front-edge-open-press">Front Edge Open Press</option>
+  <option value="front-edge-stitch">Front Edge Stitch</option>
+  <option value="front-pocket-bag-attach">Front Pocket Bag Attach</option>
+  <option value="front-pocket-bag-close">Front Pocket Bag Close</option>
+  <option value="front-pocket-marking-breast-pocket-matching-armhole">Front Pocket Marking + Breast Pocket Matching + Armhole</option>
+  <option value="front-pocket-press">Front Pocket Press</option>
+  <option value="front-pocket-welting">Front Pocket Welting</option>
+  <option value="fuse-dart-side-seam-bottom">Fuse Dart + Side Seam + Bottom</option>
+  <option value="fusing-run-stitch">Fusing Run Stitch</option>
+  <option value="hanger-loop-press">Hanger Loop Press</option>
+  <option value="horse-canvas-attach">Horse Canvas Attach</option>
+  <option value="inseam-press">Inseam Press</option>
+  <option value="label-pocket-bag-attach-close">Label Pocket Bag Attach & Close</option>
+  <option value="label-attach-facing">Label Attach at Facing</option>
+  <option value="lapel-basting">Lapel Basting</option>
+  <option value="lapel-canvas-tape-attach">Lapel Canvas Tape Attach</option>
+  <option value="lapel-press">Lapel Press</option>
+  <option value="lapel-siro-set-spray">Lapel Siro Set Spray</option>
+  <option value="lining-attach-side-seam">Lining Attach at Side Seam</option>
+  <option value="lining-attach-to-back">Lining Attach to Back</option>
+  <option value="lining-attach">Lining Attach</option>
+  <option value="lining-elbow-seam">Lining Elbow Seam</option>
+  <option value="lining-inseam">Lining Inseam</option>
+  <option value="loop-form-attach">Loop Form & Attach</option>
+  <option value="neck-band-attach">Neck Band Attach</option>
+  <option value="neck-band-press">Neck Band Press</option>
+  <option value="neck-basting">Neck Basting</option>
+  <option value="neck-tape-attach">Neck Tape Attach</option>
+  <option value="nipping-press">Nipping Press</option>
+  <option value="pairing">Pairing</option>
+  <option value="piping-press">Piping Press</option>
+  <option value="pocket-bag-attach-close">Pocket Bag Attach & Close</option>
+  <option value="pocket-bag-bartack">Pocket Bag Bartack</option>
+  <option value="pocket-bag-coin-formation">Pocket Bag Coin Formation</option>
+  <option value="pocket-bag-formation">Pocket Bag Formation</option>
+  <option value="pocket-bartack">Pocket Bartack</option>
+  <option value="pocket-facing-attach">Pocket Facing Attach</option>
+  <option value="pocket-welting">Pocket Welting</option>
+  <option value="saddle-stitch-facing">Saddle Stitch at Facing</option>
+  <option value="sham-hole-making">Sham Hole Making</option>
+  <option value="sham-hole-marking-armhole">Sham Hole Marking + Armhole</option>
+  <option value="shell-elbow-press">Shell Elbow Press</option>
+  <option value="shell-elbow-seam">Shell Elbow Seam</option>
+  <option value="shell-inseam">Shell Inseam</option>
+  <option value="shoulder-attach">Shoulder Attach</option>
+  <option value="shoulder-pad-attach">Shoulder Pad Attach</option>
+  <option value="shoulder-press">Shoulder Press</option>
+  <option value="shoulder-tacking">Shoulder Tacking</option>
+  <option value="side-lock">Side Lock</option>
+  <option value="side-panel-attach">Side Panel Attach</option>
+  <option value="side-seam-attach">Side Seam Attach</option>
+  <option value="side-seam-open-press-bottom-press">Side Seam Open Press + Bottom Press</option>
+  <option value="side-seam-siro-set-press">Side Seam Siro Set Press</option>
+  <option value="sleeve-head-fullness">Sleeve Head Fullness</option>
+</select>
+
+
+<label for="sewing-jkt-machineMake">Select Machine Make <span class="required">*</span></label>
+<select name="machineMake" id="sewing-jkt-machineMake" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="pfaff">PFAFF</option>
+  <option value="gute">Gute</option>
+  <option value="sunstar">Sunstar</option>
+  <option value="durkopp-adler">Durkopp Adler</option>
+  <option value="juki">Juki</option>
+  <option value="highlead">Highlead</option>
+  <option value="strobel">Strobel</option>
+  <option value="amf-reece">AMF Reece</option>
+  <option value="brother">Brother</option>
+  <option value="hengtai">Hengtai</option>
+  <option value="siruba">Siruba</option>
+  <option value="foxsew">Foxsew</option>
+  <option value="complett-780">Complett 780</option>
+  <option value="jack">Jack</option>
+  <option value="kansai">Kansai</option>
+  <option value="ass">ASS</option>
+  <option value="bruce">Bruce</option>
+  <option value="fdm">FDM</option>
+  <option value="mitsubshi">Mitsubshi</option>
+  <option value="metro">Metro</option>
+  <option value="masurc">Masurc</option>
+  <option value="mms">MMS</option>
+  <option value="maise">Maise</option>
+  <option value="typical">Typical</option>
+  <option value="yamato">Yamato</option>
+  <option value="lova">Lova</option>
+  <option value="thomas-walker">Thomas Walker</option>
+  <option value="ykk">YKK</option>
+  <option value="duke">Duke</option>
+  <option value="pegasus">Pegasus</option>
+</select>
+
+
+
+      <label for="sewing-jkt-modelNo">Select Model No. <span class="required">*</span></label>
+<select name="modelNo" id="sewing-jkt-modelNo" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="3519">3519</option>
+  <option value="850d">850D</option>
+  <option value="mj-7500">MJ-7500</option>
+  <option value="272">272</option>
+  <option value="1970-9910212110-4">1970-9910212110-4</option>
+  <option value="0275-990113">0275-990113</option>
+  <option value="935-940-6">935-940-6</option>
+  <option value="0272-990103272-140342">0272-990103272-140342</option>
+  <option value="438">438</option>
+  <option value="745-34">745-34</option>
+  <option value="272-160362">272-160362</option>
+  <option value="dlu-5490n-7">DLU-5490N-7</option>
+  <option value="918">918</option>
+  <option value="1243">1243</option>
+  <option value="gc188-md2">GC188-MD2</option>
+  <option value="kl-170-22d">KL-170-22D</option>
+  <option value="272-740642">272-740642</option>
+  <option value="273-140342">273-140342</option>
+  <option value="275-140342">275-140342</option>
+  <option value="271-140042">271-140042</option>
+  <option value="274">274</option>
+  <option value="s-4000">S-4000</option>
+  <option value="275">275</option>
+  <option value="1183">1183</option>
+  <option value="580-121">580-121</option>
+  <option value="lk-1903a-55">LK-1903A-55</option>
+  <option value="s-7200a-403">S-7200A-403</option>
+  <option value="781">781</option>
+  <option value="l81-8f-m1">L81 8F -M1</option>
+  <option value="271">271</option>
+  <option value="272-140342">272-140342</option>
+  <option value="072-140342">072-140342</option>
+  <option value="gk-68">GK-68</option>
+  <option value="271-140342">271-140342</option>
+  <option value="510">510</option>
+  <option value="271-1400420">271(1400420</option>
+  <option value="kl-174-140fd">KL-174-140FD</option>
+  <option value="gc-188-md2">GC-188-MD2</option>
+  <option value="km-250a-75">KM-250A-75</option>
+  <option value="937">937</option>
+  <option value="3822-1-44">3822-1/44</option>
+  <option value="3822-2-44">3822-2/44</option>
+  <option value="580-141">580-141</option>
+  <option value="3801">3801</option>
+  <option value="550-16-23">550-16-23-</option>
+  <option value="0550-10-23">0550-10-23</option>
+  <option value="0550-10-26">0550-10-26</option>
+  <option value="gc-188md2">GC 188MD2</option>
+  <option value="785pd">785PD</option>
+  <option value="758-dd">758 DD</option>
+  <option value="785-dd">785 DD</option>
+  <option value="780">780</option>
+  <option value="697-24">697-24</option>
+  <option value="697-15155">697-15155</option>
+  <option value="3307">3307</option>
+  <option value="jk-t1903b">JK-T1903B</option>
+  <option value="sps-c-b1202-2">SPS/C-B1202-2</option>
+  <option value="757-f-516m2-35">757 F-516M2-35</option>
+  <option value="ddl-5550-n-7">DDL-5550 N-7</option>
+  <option value="l-818f-m1">L 818F-M1</option>
+  <option value="kansai-slecial">KANSAI SLECIAL</option>
+  <option value="s-o">S/O</option>
+  <option value="gc-188-md">GC-188-MD</option>
+  <option value="dln-5410n-7">DLN-5410N-7</option>
+  <option value="gc185-md2">GC185-MD2</option>
+  <option value="1900">1900</option>
+  <option value="l-818-fsm-1">L 818 FSM 1</option>
+  <option value="ddl-59000-b-fs">DDL 59000 B-FS</option>
+  <option value="gc-188-md-2">GC-188-MD 2</option>
+  <option value="731">731</option>
+  <option value="250a-75">250A-75</option>
+  <option value="l-818-f-sm1">L 818-F-SM1</option>
+  <option value="3822">3822</option>
+  <option value="ddl-9000b-ms">DDL-9000B-MS</option>
+  <option value="581">581</option>
+  <option value="t1-900bhkd">T1 900BHKD</option>
+  <option value="560">560</option>
+  <option value="550-16-23">550-16-23</option>
+  <option value="fx-510">FX-510</option>
+  <option value="333">333</option>
+  <option value="dp-2100">DP-2100</option>
+  <option value="kl-3100-b">KL-3100 B</option>
+  <option value="fd8800-1d-wb0">FD8800-1D WB0</option>
+  <option value="t-1900-bsk-d">T 1900 BSK-D</option>
+  <option value="h-83">H 83</option>
+  <option value="lx2-630">LX2-630</option>
+  <option value="gc-128-m">GC -128 M</option>
+  <option value="439">439</option>
+  <option value="gc-188-md2">GC -188 MD2</option>
+  <option value="plns410n7">PLNS410N7</option>
+  <option value="273">273</option>
+  <option value="0550-12-12">0550-12-12</option>
+  <option value="32-2">32.2</option>
+  <option value="s1c188-md">S1C188-MD</option>
+  <option value="530">530</option>
+  <option value="170-22d">170-22D</option>
+  <option value="580">580</option>
+  <option value="bc-438-c">BC 438 C</option>
+  <option value="ddl5550na">DDL5550NA</option>
+  <option value="mp-200n">MP-200N</option>
+  <option value="100158">100158</option>
+  <option value="418">418</option>
+  <option value="gc-188md">GC -188MD</option>
+  <option value="gk-68">GK 68</option>
+  <option value="174-140">174-140</option>
+  <option value="dl541-n7">DL541-N7</option>
+  <option value="550-16-26">550-16-26</option>
+  <option value="697">697</option>
+  <option value="dy-430e">DY-430E</option>
+  <option value="km-260a-75">KM-260A 75</option>
+  <option value="m-k-18">M K 18</option>
+  <option value="lk-1903">LK-1903</option>
+  <option value="l18f-m1">L18F-M1</option>
+  <option value="437">437</option>
+  <option value="ly2-630">LY2-630</option>
+  <option value="s-7200a-403">S-7200A 403</option>
+  <option value="ddl-5550n7">DDL-5550N7</option>
+  <option value="670">670</option>
+  <option value="9195">9195</option>
+  <option value="gc-188-md2">GC 188-MD2</option>
+  <option value="ddl-5550-3">DDL 5550-3</option>
+  <option value="581-121">581-121</option>
+  <option value="lk-1900">LK-1900</option>
+  <option value="kl-174-10fd">KL-174-10FD</option>
+  <option value="3704">3704</option>
+  <option value="274-140042">274-140042</option>
+  <option value="fd-8800-1d-wb0">FD 8800-1D-WB0</option>
+  <option value="s-c-188-md2">S/C 188-MD2</option>
+  <option value="o-l-798-b">O/L 798 B</option>
+  <option value="gc-1088-c">G C -1088 C</option>
+  <option value="935-9406">935-9046</option>
+  <option value="918-6-01">918-6/01</option>
+  <option value="gc-1918-mdz">GC -1918-MDZ</option>
+  <option value="d-73253">D 73253</option>
+  <option value="272-99009">272-99009</option>
+  <option value="lxz-630">LXZ 630</option>
+  <option value="275-142342">275-142342</option>
+  <option value="487-g">487 G</option>
+  <option value="c818-f-m1">C818 F-M1</option>
+  <option value="dln-5410-n7">DLN 5410-N7</option>
+  <option value="dln-s410-n7">DLN S410-N7</option>
+  <option value="3202">3202</option>
+  <option value="2438-6103">2438-6103</option>
+  <option value="9c188-md2">9C188-MD2</option>
+  <option value="t828-45-064m">T828-45-064M</option>
+  <option value="9c128-m">9C128-M</option>
+  <option value="l2-630">L*2-630</option>
+  <option value="215">215</option>
+  <option value="938">938</option>
+  <option value="km-250a75">KM-250A75</option>
+  <option value="kl-170-220">KL-170-220</option>
+  <option value="lbh-17905">LBH-17905</option>
+  <option value="l818f-m1-11">L818F-M1-11</option>
+  <option value="935-9046-6">935-9046-6</option>
+  <option value="fd8800-3d-wbt">FD8800-3D-WBT</option>
+  <option value="745-34-2a">745-34-2A</option>
+  <option value="gc188-md2">GC188-MD 2</option>
+  <option value="veb-100-2">VEB-100-2</option>
+  <option value="1181">1181</option>
+  <option value="650">650</option>
+  <option value="333-712">333-712</option>
+  <option value="6279">6279</option>
+  <option value="745-34-2d">745-34-2D</option>
+  <option value="fd8800-1d-wbo">FD8800-1D-WBO</option>
+  <option value="610-10">610-10</option>
+  <option value="3204">3204</option>
+  <option value="1818fsm1">1818FSM1</option>
+  <option value="dln-900-ss">DLN-900-SS</option>
+  <option value="t8-28-45064m">T8-28-45064M</option>
+  <option value="dlu-5494-n7">DLU-5494-N7</option>
+  <option value="sps-8sb12011">SPS-8SB12011</option>
+  <option value="gs-18md-2">GS 18MD 2</option>
+  <option value="935-9046">935-9046</option>
+  <option value="650-10">650-10</option>
+  <option value="ke436e">KE436E</option>
+  <option value="gc188md2">gc188md2</option>
+  <option value="gc188md-2">gc188md 2</option>
+  <option value="550-12">550-12</option>
+  <option value="3504">3504</option>
+  <option value="dlu-549-on-7-wb">dlu-549-on-7-wb</option>
+  <option value="gc-188-md2-alt">gc 188-md2</option>
+  <option value="cm-356">cm-356</option>
+  <option value="6000d">6000d</option>
+  <option value="gc-188-md2-alt2">gc-188-md2</option>
+  <option value="sps-cb1201">sps/cb1201</option>
+  <option value="dnm-101-ss">dnm 101-ss</option>
+  <option value="fd8800-1dwbo">fd8800-1dwbo</option>
+  <option value="gc188-md2-alt3">gc188-md2</option>
+  <option value="dlu-5490n-7wb">dlu-5490n-7wb</option>
+  <option value="fd8800-1b-wbo">fd8800-1b-wbo</option>
+  <option value="gk-08">gk-08</option>
+  <option value="gk-68-alt">gk-68</option>
+  <option value="2438">2438</option>
+  <option value="t-900bs">t-900bs</option>
+  <option value="fd8800-10-wbo">fd8800-10-wbo</option>
+  <option value="270">270</option>
+  <option value="fd88003d-wbt">fd88003d-wbt</option>
+  <option value="1t83">1t83</option>
+  <option value="dlu-s490n-7-wb">dlu-s490n-7-wb</option>
+  <option value="dlu-5490n-7-wb">dlu-5490n-7-wb</option>
+  <option value="dlu-5490-4">dlu-5490-4</option>
+  <option value="dlu-5490n7wb">dlu-5490n7wb</option>
+  <option value="6279-170017">6279-170017</option>
+  <option value="785dd">785dd</option>
+  <option value="693">693</option>
+  <option value="ddl-5550-3">ddl-5550-3</option>
+  <option value="540">540</option>
+  <option value="t828-42-064">t828-42-064</option>
+  <option value="jk-t19030">JK-T19030</option>
+  <option value="cm-357">CM-357</option>
+  <option value="km-250a">KM-250A</option>
+  <option value="fd8800-id-wbo">FD8800-ID-WBO</option>
+  <option value="437-c2c250-c273">437+C2C250:C273</option>
+  <option value="483">483</option>
+  <option value="463">463</option>
+  <option value="901">901</option>
+  <option value="m-250a-7s">M-250A-7S</option>
+  <option value="563">563</option>
+  <option value="550">550</option>
+  <option value="9834-14-31">9834-14/31</option>
+  <option value="dlu-5490n-1">DLU-5490N-1</option>
+  <option value="cm-351">CM-351</option>
+  <option value="fd8800-3d-wb0">FD8800-3D-WB0</option>
+  <option value="mj-3400">MJ-3400</option>
+  <option value="g-l-798-b">G L-798 B</option>
+  <option value="5300">5300</option>
+  <option value="3500">3500</option>
+  <option value="dlu-54-lon">DLU-54 LON</option>
+  <option value="3827">3827</option>
+  <option value="gc-1088-m">GC-1088-M</option>
+  <option value="sps-c-b120h">SPS/C-B120H</option>
+  <option value="ddl-5550n-7">DDL 5550N-7</option>
+  <option value="he-800a-3">HE-800A -3</option>
+  <option value="745">745</option>
+  <option value="t-828-45-064m">T-828-45-064M</option>
+  <option value="2100">2100</option>
+  <option value="785">785</option>
+  <option value="dy-438d">DY-438D</option>
+  <option value="gc-128-m">GC 128-M</option>
+  <option value="767">767</option>
+  <option value="7765">7765</option>
+  <option value="dmn-5420n-7">DMN-5420N-7</option>
+  <option value="gc6220m">GC6220M</option>
+  <option value="l818f-m1">L818F-M1</option>
+  <option value="kl170-22b">KL170-22B</option>
+  <option value="km-250a-75">KM-250A 75</option>
+  <option value="dl0-5490n-7">DL0-5490N-7</option>
+  <option value="lxz-630">LXZ-630</option>
+  <option value="kl-3100-b">KL-3100-B</option>
+  <option value="745-34-2b">745-34-2B</option>
+  <option value="4c188-md2">4C188-MD2</option>
+  <option value="cm-356-alt">CM-356</option>
+  <option value="ghgc188-md2">GHGC188-MD2</option>
+  <option value="57200a-403">57200A-403</option>
+  <option value="937-23">937-23</option>
+  <option value="518">518</option>
+  <option value="5501-16-26">5501-16-26</option>
+  <option value="0555-16-26">0555-16-26</option>
+  <option value="x-510">X-510</option>
+  <option value="679">679</option>
+  <option value="217">217</option>
+  <option value="gc-1888">GC-1888</option>
+  <option value="785dd">785DD</option>
+  <option value="jk-t190313">JK-T190313</option>
+  <option value="st-9">ST-9</option>
+  <option value="103-258">103-258</option>
+  <option value="m0-3616">M0-3616</option>
+  <option value="gc-188-m02">GC-188-M02</option>
+  <option value="757">757</option>
+  <option value="1970">1970</option>
+  <option value="km-530-75">KM-530-75</option>
+  <option value="klk-1900-a-ss">KLK-1900 A-SS</option>
+  <option value="gn2000-5">GN2000-5</option>
+  <option value="9063">9063</option>
+  <option value="gc-20518-m">GC-20518-M</option>
+  <option value="gk-0058">GK-0058</option>
+  <option value="gc-0518-mc-0">GC-0518-MC-0</option>
+  <option value="mh-484">MH-484</option>
+  <option value="dlu-5490n">DLU-5490N</option>
+  <option value="gc-128-m">GC-128-M</option>
+  <option value="3000">3000</option>
+  <option value="km-250-75">KM-250-75</option>
+  <option value="gk-0058-3">GK 0058-3</option>
+  <option value="265">265</option>
+  <option value="gc-188-md2-alt4">GC -188-MD2</option>
+  <option value="old">OLD</option>
+  <option value="ke-430c-01">KE-430C-01</option>
+  <option value="103">103</option>
+  <option value="fd-8800-3d">FD-8800-3D</option>
+  <option value="uk3-b-430-e">UK3-B-430-E</option>
+  <option value="lk-560-4">LK-560-4</option>
+  <option value="103-180">103-180</option>
+  <option value="uk-11">UK-11</option>
+  <option value="4776">4776</option>
+  <option value="3202-1">3202-1</option>
+  <option value="dlm-5400n7">DLM-5400N.7</option>
+  <option value="jk-t-388">JK-T-388</option>
+  <option value="171">171</option>
+  <option value="gk-058">GK-058</option>
+  <option value="ddl-5550">DDL 5550</option>
+  <option value="565">565</option>
+  <option value="jk-t-1903b">JK-T 1903B</option>
+  <option value="gc-188-m2">GC-188-M2</option>
+  <option value="jk-t1900b5">JK-T1900B5</option>
+  <option value="kl-560-11">KL-560-11</option>
+  <option value="737">737</option>
+  <option value="mk-18">MK-18</option>
+  <option value="g-n-2000-5">G N 2000-5</option>
+  <option value="7571">7571</option>
+  <option value="ex-13216-03">EX 13216-03</option>
+  <option value="g-c-185-md2">G C 185-MD2</option>
+  <option value="g-m-288">G M 288</option>
+  <option value="dmn-5420n-7">DMN-5420N 7</option>
+  <option value="jk-t1-903b">JK-T1 903B</option>
+  <option value="gk-0058-alt2">GK0058</option>
+  <option value="gk-0058-a">GK 0058-A</option>
+  <option value="279">279</option>
+  <option value="gl-798a">GL-798A</option>
+  <option value="f-bmssu">F BMSSU</option>
+  <option value="gk-0058-5">GK-0058-5</option>
+  <option value="dy-430e">DY 430E</option>
+  <option value="103-170">103-170</option>
+  <option value="103-100">103-100</option>
+  <option value="257">257</option>
+  <option value="2cpsb-7800">2CPSB-7800</option>
+  <option value="173">173</option>
+  <option value="gm-288-302">GM-288-302</option>
+  <option value="1225-5">1225-5</option>
+  <option value="gm-288-5">GM 288-5</option>
+  <option value="dmn-5420n-7-alt2">DMN-54 20N-7</option>
+  <option value="lk-1903n">LK-1903N</option>
+  <option value="be-438c">BE-438C</option>
+  <option value="gc-20518-m">GC 20518-M</option>
+  <option value="gc128-m">GC128-M</option>
+  <option value="jk-8558w-1">JK-8558W-1</option>
+  <option value="gk-0058-3-alt2">GK-0058-3</option>
+  <option value="tk-8558-w">TK-8558 W</option>
+  <option value="r-a-pi-de">R A PI DE</option>
+  <option value="gk-0058-17">GK-0058-17</option>
+  <option value="jk-t1900bs">JK-T1900BS</option>
+  <option value="ke-432-b">KE-432-B</option>
+  <option value="s-7200a-405">S.7200A-405</option>
+  <option value="z-8560a-431">Z-8560A-431</option>
+  <option value="78500">78500</option>
+  <option value="jk-t-1903-b">JK-T-1903 B</option>
+  <option value="mk-118">MK 118</option>
+  <option value="ddl-5550n-7">DDL-5550N-7</option>
+  <option value="km-250a-78">KM-250A-78</option>
+  <option value="dmn-5420n-7-alt3">DMN 5420N-7</option>
+  <option value="g188-md2">G188-MD2</option>
+</select>
+
+
+      <label for="sewing-jkt-assetCode">Write Asset code. <span class="required">*</span></label>
+      <input type="text" name="assetCode" id="sewing-jkt-assetCode" placeholder="Your answer" required />
+
+      <label for="sewing-jkt-problemdescription">Write Problem Description. <span class="required">*</span></label>
+      <input type="text" name="problemDescription" id="sewing-jkt-problemdescription" placeholder="Your answer" required />
+
+      <label for="sewing-jkt-rootCause">Select Root Cause <span class="required">*</span></label>
+<select name="rootCause" id="sewing-jkt-rootCause" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="style-change">Style Change</option>
+  <option value="upper-looper-problem">Upper Looper Problem</option>
+  <option value="lower-looper-problem">Lower Looper Problem</option>
+  <option value="chain-looper-problem">Chain Looper Problem</option>
+  <option value="looper-problem">Looper Problem</option>
+  <option value="spreader-problem">Spreader Problem</option>
+  <option value="spreader-guide-problem">Spreader Guide Problem</option>
+  <option value="encoder-synchronizer-problem">Encoder Synchronizer Problem</option>
+  <option value="bearing-damage">Bearing Damage</option>
+  <option value="bearing-jam">Bearing Jam</option>
+  <option value="cooling-fan-not-working">Cooling Fan Not Working</option>
+  <option value="connection-problem">Connection Problem</option>
+  <option value="low-control-valve-problem">Low Control Valve Problem</option>
+  <option value="solenoid-valve-problem">Solenoid Valve Problem</option>
+  <option value="air-pipe-damage">Air Pipe Damage</option>
+  <option value="laser-light-problem">Laser Light Problem</option>
+  <option value="latch-wire-damage">Latch Wire Damage</option>
+  <option value="needle-guard-damage">Needle Guard Damage</option>
+  <option value="feed-dog-damage">Feed Dog Damage</option>
+  <option value="thread-guide-damage">Thread Guide Damage</option>
+  <option value="needle-plate-damage">Needle Plate Damage</option>
+  <option value="needle-bar-problem">Needle Bar Problem</option>
+  <option value="magnet-coil-problem">Magnet Coil Problem</option>
+  <option value="bush-damage">Bush Damage</option>
+  <option value="gear-problem">Gear Problem</option>
+  <option value="feeding-alignment">Feeding Alignment</option>
+  <option value="screw-damage">Screw Damage</option>
+  <option value="skip-stitch">Skip Stitch</option>
+  <option value="thread-cut">Thread Cut</option>
+  <option value="pressure-foot-lifting-problem">Pressure Foot Lifting Problem</option>
+  <option value="machine-not-working">Machine Not Working</option>
+  <option value="v-notch-problem">V Notch Problem</option>
+  <option value="puckering-problem">Puckering Problem</option>
+  <option value="fullness-problem">Fullness Problem</option>
+  <option value="loose-stitch">Loose Stitch</option>
+  <option value="program-not-working">Program Not Working</option>
+  <option value="sound-in-machine">Sound in Machine</option>
+  <option value="fabric-not-moving-properly">Fabric Not Moving Properly</option>
+  <option value="weaving-problem">Weaving Problem</option>
+  <option value="air-leakage-sound">Air Leakage Sound</option>
+  <option value="button-getting-damaged">Button Getting Damaged</option>
+  <option value="needle-breakage">Needle Breakage</option>
+  <option value="margin-uneven">Margin Uneven</option>
+  <option value="stacker-problem">Stacker Problem</option>
+  <option value="motor-sound">Motor Sound</option>
+  <option value="buttonhole-damage">Buttonhole Damage</option>
+  <option value="flap-uneven">Flap Uneven</option>
+  <option value="bone-uneven">Bone Uneven</option>
+  <option value="tape-problem">Tape Problem</option>
+  <option value="thread-trimming-problem">Thread Trimming Problem</option>
+  <option value="edge-cutting-problem">Edge Cutting Problem</option>
+  <option value="corner-cutting-problem">Corner Cutting Problem</option>
+  <option value="centre-cutting-problem">Centre Cutting Problem</option>
+  <option value="sensor-problem">Sensor Problem</option>
+  <option value="cylinder-problem">Cylinder Problem</option>
+  <option value="belt-problem">Belt Problem</option>
+  <option value="motor-problem">Motor Problem</option>
+  <option value="controller-problem">Controller Problem</option>
+  <option value="paddle-problem">Paddle Problem</option>
+  <option value="hookset-problem">Hook Set Problem</option>
+  <option value="cutting-problem">Cutting Problem</option>
+  <option value="bobbin-problem">Bobbin Problem</option>
+  <option value="bobbin-case-problem">Bobbin Case Problem</option>
+  <option value="align-flap-loader">Align Flap Loader</option>
+  <option value="align-folder-clamp">Align Folder Clamp</option>
+  <option value="knee-lining-problem">Knee Lining Problem</option>
+  <option value="low-air-pressure">Low Air Pressure</option>
+  <option value="switch-problem">Switch Problem</option>
+  <option value="knife-damage">Knife Damage</option>
+  <option value="thread-tension-adjustment">Thread Tension Adjustment</option>
+  <option value="needle-point-damage">Needle Point Damage</option>
+  <option value="corner-knife-holder-damage">Corner Knife Holder Damage</option>
+  <option value="hook-timing-adjustment">Hook Timing Adjustment</option>
+  <option value="coupling-damage">Coupling Damage</option>
+  <option value="thread-in-hookset">Thread in Hookset / Hook</option>
+  <option value="thread-in-handwheel">Thread in Machine Handwheel</option>
+</select>
+
+
+      <label for="sewing-jkt-date">Choose Date <span class="required">*</span></label>
+      <input type="date" name="date" id="sewing-jkt-date" required />
+
+      <label for="sewing-jkt-breakdownStartTime">Breakdown Start Time <span class="required">*</span></label>
+      <input type="time" name="breakdownStartTime" id="sewing-jkt-breakdownStartTime" required />
+
+      <label for="sewing-jkt-repairStartTime">Repair Start Time <span class="required">*</span></label>
+      <input type="time" name="repairStartTime" id="sewing-jkt-repairStartTime" required />
+
+      <label for="sewing-jkt-repairEndTime">Repair End Time <span class="required">*</span></label>
+      <input type="time" name="repairEndTime" id="sewing-jkt-repairEndTime" required />
+
+      <label for="sewing-jkt-totalBreakdownTime">Total Breakdown Time <span class="required">*</span></label>
+      <input type="text" name="totalBreakdownTime" id="sewing-jkt-totalBreakdownTime" placeholder="Auto-calculated" readonly required />
+
+      <label for="sewing-jkt-breakdownEndDate">Choose Breakdown End Date <span class="required">*</span></label>
+      <input type="date" name="breakdownEndDate" id="sewing-jkt-breakdownEndDate" required />
+
+      <label for="sewing-jkt-mechanicName">Select Mechanic Name <span class="required">*</span></label>
+<select name="mechanicName" id="sewing-jkt-mechanicName" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="manoj-kumar">Manoj Kumar</option>
+  <option value="hasan-raza">Hasan Raza</option>
+  <option value="david">David</option>
+  <option value="prakash">Prakash</option>
+  <option value="deepak-pandey">Deepak Pandey</option>
+  <option value="govind">Govind</option>
+  <option value="rakesh-singh">Rakesh Singh</option>
+  <option value="naveen">Naveen</option>
+  <option value="sonu-kumar-singh">Sonu Kumar Singh</option>
+  <option value="mukesh-shaw">Mukesh Shaw</option>
+</select>
+
+
+      <label for="sewing-jkt-sparePartsConsumed">Spare Parts Consumed <span class="required">*</span></label>
+      <select name="sparePartsConsumed" id="sewing-jkt-sparePartsConsumed" class="searchable" required>
+        <option value="" disabled selected>Choose</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="sewing-jkt-nameOfSpareParts">Name of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="nameOfSpareParts" id="sewing-jkt-nameOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="sewing-jkt-quantityOfSpareParts">Quantity of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="quantityOfSpareParts" id="sewing-jkt-quantityOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="sewing-jkt-remark">Remark</label>
+      <input type="text" name="remark" id="sewing-jkt-remark" placeholder="Your answer" />
+
+      <div class="flex">
+        <button type="button" class="outline" onclick="backToDepartment()">Back</button>
+        <button type="submit" class="primary">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Sewing Trs Form -->
+  <section id="sewing-trs-form" class="form-section hidden">
+    <h2>Sewing Trs Department</h2>
+    <form id="sewingTrsForm" onsubmit="submitForm(event)" novalidate>
+      <!-- Same fields, IDs prefixed with sewing-trs -->
+      <label for="sewing-trs-line no.">Select Line no. <span class="required">*</span></label>
+<select name="section" id="sewing-trs-line no." class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="b-trs-line-1">B/Trs line no. 1</option>
+  <option value="b-trs-line-2">B/Trs line no. 2</option>
+  <option value="b-trs-line-3">B/Trs line no. 3</option>
+  <option value="b-trs-line-4">B/Trs line no. 4</option>
+  <option value="m-trs-line-1">M/Trs line no. 1</option>
+  <option value="m-trs-line-2">M/Trs line no. 2</option>
+  <option value="m-trs-line-3">M/Trs line no. 3</option>
+  <option value="m-trs-line-4">M/Trs line no. 4</option>
+</select>
+
+
+      <label for="sewing-trs-operation">Select Operation <span class="required">*</span></label>
+<select name="operation" id="sewing-trs-operation" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="serging">Serging</option>
+  <option value="front-rise-overlock">Front Rise Overlock</option>
+  <option value="fly-attach">Fly Attach</option>
+  <option value="dart-making">Dart Making</option>
+  <option value="fly-overlock">Fly Overlock</option>
+  <option value="zipper-attach">Zipper Attach</option>
+  <option value="zip-cutting">Zip Cutting</option>
+  <option value="zipper-attach-with-overlock">Zipper Attach with Overlock</option>
+  <option value="pocket-facing">Pocket Facing</option>
+  <option value="pocket-overlock">Pocket Overlock</option>
+  <option value="top-stitch">Top Stitch</option>
+  <option value="coin-pocket">Coin Pocket</option>
+  <option value="waistband-extension">Waistband Extension</option>
+  <option value="lining-attach">Lining Attach</option>
+  <option value="lining-top-stitch">Lining Top Stitch</option>
+  <option value="pocket-welting">Pocket Welting</option>
+  <option value="loop-making">Loop Making</option>
+  <option value="edge-stitch">Edge Stitch</option>
+  <option value="key-hole">Key Hole</option>
+  <option value="pocket-top-closing">Pocket Top Closing</option>
+  <option value="pocket-closing">Pocket Closing</option>
+  <option value="pocket-bar-tack">Pocket Bar Tack</option>
+  <option value="button-attach">Button Attach</option>
+  <option value="side-pocket-attach">Side Pocket Attach</option>
+  <option value="pocket-tacking">Pocket Tacking</option>
+  <option value="facing-overlock">Facing Overlock</option>
+  <option value="side-seam">Side Seam</option>
+  <option value="inseam">Inseam</option>
+  <option value="stay-stitch">Stay Stitch</option>
+  <option value="pocket-backing">Pocket Backing</option>
+  <option value="loop-attach">Loop Attach</option>
+  <option value="waistband-attach">Waistband Attach</option>
+  <option value="extension-lock">Extension Lock</option>
+  <option value="hook-and-bar">Hook and Bar</option>
+  <option value="left-fly-attach">Left Fly Attach</option>
+  <option value="extension-close">Extension Close</option>
+  <option value="j-stitch">J Stitch</option>
+  <option value="front-rise">Front Rise</option>
+  <option value="slider-and-bar">Slider & Bar</option>
+  <option value="back-rise">Back Rise</option>
+  <option value="extension-key-hole">Extension Key Hole</option>
+  <option value="fly-bartack">Fly Bartack</option>
+  <option value="d-stitch">D Stitch</option>
+  <option value="side-pocket-bartack">Side Pocket Bartack</option>
+  <option value="loop-down-bartack">Loop Down Bartack</option>
+  <option value="loop-finish-bartack">Loop Finish Bartack</option>
+  <option value="spot-tacking">Spot Tacking</option>
+  <option value="crotch-attach">Crotch Attach</option>
+  <option value="crotch-tacking">Crotch Tacking</option>
+  <option value="bottom-overlock">Bottom Overlock</option>
+  <option value="bottom-hemming">Bottom Hemming</option>
+  <option value="bottom-cuff-tacking">Bottom Cuff Tacking</option>
+  <option value="button-wrapping">Button Wrapping</option>
+  <option value="trouser-pressing">Trouser Pressing</option>
+  <option value="front-panel-fusing">Front Panel Fusing</option>
+  <option value="back-panel-fusing">Back Panel Fusing</option>
+  <option value="dart-pressing">Dart Pressing</option>
+  <option value="back-welt-press">Back Welt Press</option>
+  <option value="side-pocket-press">Side Pocket Press</option>
+  <option value="side-seam-inseam">Side Seam & Inseam</option>
+  <option value="right-fly-pressing">Right Fly Pressing</option>
+  <option value="left-fly-pressing">Left Fly Pressing</option>
+  <option value="back-press">Back Press</option>
+  <option value="waistband-press">Waistband Press</option>
+  <option value="back-pocket-binding-mc">Back Pocket Binding M/C</option>
+  <option value="inseam-mc">Inseam M/C</option>
+  <option value="waistband-keyhole">Waistband Key Hole</option>
+  <option value="flat-lock-loop-machine">Flat Lock Loop Machine</option>
+  <option value="sn-lock-stitch">S/N Lock Stitch</option>
+  <option value="front-coin-pocket">Front Coin Pocket</option>
+  <option value="buttonhole">Buttonhole</option>
+  <option value="bartack-mc">Bartack M/C</option>
+  <option value="edge-cutter">Edge Cutter</option>
+  <option value="pocket-welt">Pocket Welt</option>
+  <option value="pinking">Pinking</option>
+  <option value="overlock">Overlock</option>
+  <option value="blind-hem">Blind Hem</option>
+  <option value="bartack">Bartack</option>
+  <option value="back-pocket-button-stitch-mc">Back Pocket Button Stitch M/C</option>
+  <option value="hook-bar-mc">Hook & Bar M/C</option>
+  <option value="back-pocket-binding">Back Pocket Binding</option>
+  <option value="pocket-booking-mc">Pocket Booking M/C</option>
+  <option value="dort-mc">Dort M/C</option>
+  <option value="back-rise-mc">Back Rise M/C</option>
+  <option value="pkt-edge-cutter">Pocket Edge Cutter</option>
+  <option value="hook-attach">Hook Attach</option>
+  <option value="curtain-filling">Curtain Filling</option>
+  <option value="tacking-mc">Tacking M/C</option>
+  <option value="pin-tack-mc">Pin Tack M/C</option>
+  <option value="pintack">Pintack</option>
+  <option value="star-mc">Star M/C</option>
+  <option value="dart-mc">Dart M/C</option>
+  <option value="side-pocket-bartack-mc">Side Pocket Bartack M/C</option>
+  <option value="loope-attach-mc">Loop Attach M/C</option>
+  <option value="pinking-mc">Pinking M/C</option>
+  <option value="auto-zig">Auto Zig</option>
+  <option value="auto-zig-mc">Auto Zig M/C</option>
+  <option value="pocket-facing-alt">Pocket Facing</option>
+  <option value="facing-attach-mc">Facing Attach M/C</option>
+  <option value="back-pocket-buttonhole">Back Pocket Buttonhole</option>
+  <option value="pkt-bt-mc">Pocket B/T M/C</option>
+  <option value="bottom-stitch-mc">Bottom Stitch M/C</option>
+  <option value="button-stitch">Button Stitch</option>
+  <option value="curtain-filling-mc">Curtain Filling M/C</option>
+  <option value="loop-fc">Loop F/C</option>
+  <option value="loop-finishing">Loop Finishing</option>
+  <option value="facing-attach">Facing Attach</option>
+  <option value="pocket-welting-alt">Pocket Welting</option>
+  <option value="back-pocket-welt">Back Pocket Welt</option>
+  <option value="back-serging">Back Serging</option>
+  <option value="back-seam">Back Seam</option>
+  <option value="wb-buttonhole">W/B Buttonhole</option>
+  <option value="site-seam">Site Seam</option>
+  <option value="overlock-mc">Overlock M/C</option>
+  <option value="back-pocket-bt">Back Pocket B/T</option>
+  <option value="crotch-tacking-alt">Crotch Tacking</option>
+  <option value="pocket-overlock-mc">Pocket Overlock M/C</option>
+  <option value="side-seam-mc">Side Seam M/C</option>
+  <option value="lets-extension-mc">Lets Extension M/C</option>
+  <option value="j-stitch-mc">J-Stitch M/C</option>
+  <option value="pkt-welt-mc">Pocket Welt M/C</option>
+  <option value="pkts-welt">Pocket Welt</option>
+  <option value="heel-tape-attach">Heel Tape Attach</option>
+  <option value="auto-fly-attach">Auto Fly Attach</option>
+  <option value="button-hemming">Bottom Hemming</option>
+  <option value="coin-pocket-welt">Coin Pocket Welt</option>
+  <option value="auto-side-seam">Auto Side Seam</option>
+  <option value="wb-kinare-mc">W/B Kinare M/C</option>
+  <option value="loop-taking-mc">Loop Taking M/C</option>
+  <option value="pkt-closing">Pocket Closing</option>
+  <option value="side-pkt-bartack">Side Pocket Bartack</option>
+  <option value="button-attach-alt">Button Attach</option>
+  <option value="pkt-hemming">Pocket Hemming</option>
+  <option value="pintak-mc">Pintak M/C</option>
+  <option value="front-serging">Front Serging</option>
+  <option value="tacking">Tacking</option>
+  <option value="right-fly-attach">Right Fly Attach</option>
+  <option value="coil-pocket-welt">Coil Pocket Welt</option>
+  <option value="auto-j-stitch">Auto J Stitch</option>
+  <option value="back-pocket-edge-cutting">Back Pocket Edge Cutting</option>
+  <option value="fly-attach-alt">Fly Attach</option>
+  <option value="curtain-feeling-mc">Curtain Felling M/C</option>
+  <option value="wb-buttonhole-mc">W/B Buttonhole M/C</option>
+  <option value="d-bartack">D Bartack</option>
+  <option value="tape-attach">Tape Attach</option>
+  <option value="cut-filling">Cut & Filling</option>
+  <option value="pkt-barteck">Pocket Barteck</option>
+  <option value="edge-cuttor">Edge Cutter</option>
+  <option value="saddle-stitch">Saddle Stitch</option>
+  <option value="back-pocket-pointed">Back Pocket Pointed</option>
+  <option value="loop-bartack">Loop Bartack</option>
+  <option value="curtain-felling">Curtain Felling</option>
+  <option value="pocket-pointed">Pocket Pointed</option>
+  <option value="west-fly-attach">West Fly Attach</option>
+  <option value="front-pocket-pointed">Front Pocket Pointed</option>
+  <option value="left-fly-attach-alt">Left Fly Attach</option>
+  <option value="crotch-taking">Crotch Taking</option>
+  <option value="right-play-attach">Right Play Attach</option>
+  <option value="down-bartack">Down Bartack</option>
+  <option value="back-serging-mc">Back Serging M/C</option>
+  <option value="waistband">Waistband</option>
+  <option value="snls">SNLS</option>
+</select>
+
+
+      <label for="sewing-jkt-machineMake">Select Machine Make <span class="required">*</span></label>
+<select name="machineMake" id="sewing-jkt-machineMake" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="pfaff">PFAFF</option>
+  <option value="gute">Gute</option>
+  <option value="sunstar">Sunstar</option>
+  <option value="durkopp-adler">Durkopp Adler</option>
+  <option value="juki">Juki</option>
+  <option value="highlead">Highlead</option>
+  <option value="strobel">Strobel</option>
+  <option value="amf-reece">AMF Reece</option>
+  <option value="brother">Brother</option>
+  <option value="hengtai">Hengtai</option>
+  <option value="siruba">Siruba</option>
+  <option value="foxsew">Foxsew</option>
+  <option value="complett-780">Complett 780</option>
+  <option value="jack">Jack</option>
+  <option value="kansai">Kansai</option>
+  <option value="ass">ASS</option>
+  <option value="bruce">Bruce</option>
+  <option value="fdm">FDM</option>
+  <option value="mitsubshi">Mitsubshi</option>
+  <option value="metro">Metro</option>
+  <option value="masurc">Masurc</option>
+  <option value="mms">MMS</option>
+  <option value="maise">Maise</option>
+  <option value="typical">Typical</option>
+  <option value="yamato">Yamato</option>
+  <option value="lova">Lova</option>
+  <option value="thomas-walker">Thomas Walker</option>
+  <option value="ykk">YKK</option>
+  <option value="duke">Duke</option>
+  <option value="pegasus">Pegasus</option>
+</select>
+
+
+      <label for="sewing-trs-modelNo">Select Model No. <span class="required">*</span></label>
+<select name="modelNo" id="sewing-trs-modelNo" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="3519">3519</option>
+  <option value="850d">850D</option>
+  <option value="mj-7500">MJ-7500</option>
+  <option value="272">272</option>
+  <option value="1970-9910212110-4">1970-9910212110-4</option>
+  <option value="0275-990113">0275-990113</option>
+  <option value="935-940-6">935-940-6</option>
+  <option value="0272-990103272-140342">0272-990103272-140342</option>
+  <option value="438">438</option>
+  <option value="745-34">745-34</option>
+  <option value="272-160362">272-160362</option>
+  <option value="dlu-5490n-7">DLU-5490N-7</option>
+  <option value="918">918</option>
+  <option value="1243">1243</option>
+  <option value="gc188-md2">GC188-MD2</option>
+  <option value="kl-170-22d">KL-170-22D</option>
+  <option value="272-740642">272-740642</option>
+  <option value="273-140342">273-140342</option>
+  <option value="275-140342">275-140342</option>
+  <option value="271-140042">271-140042</option>
+  <option value="274">274</option>
+  <option value="s-4000">S-4000</option>
+  <option value="275">275</option>
+  <option value="1183">1183</option>
+  <option value="580-121">580-121</option>
+  <option value="lk-1903a-55">LK-1903A-55</option>
+  <option value="s-7200a-403">S-7200A-403</option>
+  <option value="781">781</option>
+  <option value="l81-8f-m1">L81 8F -M1</option>
+  <option value="271">271</option>
+  <option value="272-140342">272-140342</option>
+  <option value="072-140342">072-140342</option>
+  <option value="gk-68">GK-68</option>
+  <option value="271-140342-dup">271-140342 (dup)</option>
+  <option value="510">510</option>
+  <option value="271-1400420">271(1400420</option>
+  <option value="kl-174-140fd">KL-174-140FD</option>
+  <option value="gc-188-md2-dup">GC-188-MD2 (dup)</option>
+  <option value="km-250a-75">KM-250A-75</option>
+  <option value="937">937</option>
+  <option value="3822-1-44">3822-1/44</option>
+  <option value="3822-2-44">3822-2/44</option>
+  <option value="580-141">580-141</option>
+  <option value="3801">3801</option>
+  <option value="550-16-23">550-16-23-</option>
+  <option value="0550-10-23">0550-10-23</option>
+  <option value="0550-10-26">0550-10-26</option>
+  <option value="gc-188md2-alt">GC 188MD2</option>
+  <option value="785pd">785PD</option>
+  <option value="758-dd">758 DD</option>
+  <option value="785-dd">785 DD</option>
+  <option value="780">780</option>
+  <option value="697-24">697-24</option>
+  <option value="697-15155">697-15155</option>
+  <option value="3307">3307</option>
+  <option value="jk-t1903b">JK-T1903B</option>
+  <option value="sps-c-b1202-2">SPS/C-B1202-2</option>
+  <option value="757-f-516m2-35">757 F-516M2-35</option>
+  <option value="ddl-5550-n-7">DDL-5550 N-7</option>
+  <option value="l-818f-m1">L 818F-M1</option>
+  <option value="kansai-slecial">KANSAI SLECIAL</option>
+  <option value="s-o">S/O</option>
+  <option value="gc-188-md">GC-188-MD</option>
+  <option value="dln-5410n-7">DLN-5410N-7</option>
+  <option value="gc185-md2">GC185-MD2</option>
+  <option value="1900">1900</option>
+  <option value="l-818-fsm-1">L 818 FSM 1</option>
+  <option value="ddl-59000-b-fs">DDL 59000 B-FS</option>
+  <option value="gc-188-md-2-dup">GC-188-MD 2</option>
+  <option value="731">731</option>
+  <option value="250a-75">250A-75</option>
+  <option value="l-818-f-sm1">L 818-F-SM1</option>
+  <option value="3822-dup">3822</option>
+  <option value="ddl-9000b-ms">DDL-9000B-MS</option>
+  <option value="581">581</option>
+  <option value="t1-900bhkd">T1 900BHKD</option>
+  <option value="560">560</option>
+  <option value="550-16-23-dup">550-16-23</option>
+  <option value="fx-510">FX-510</option>
+  <option value="333">333</option>
+  <option value="dp-2100">DP-2100</option>
+  <option value="kl-3100-b">KL-3100 B</option>
+  <option value="fd8800-1d-wb0">FD8800-1D WB0</option>
+  <option value="t-1900-bsk-d">T 1900 BSK-D</option>
+  <option value="h-83">H 83</option>
+  <option value="lx2-630">LX2-630</option>
+  <option value="gc-128-m">GC -128 M</option>
+  <option value="439">439</option>
+  <option value="gc-188-md2-alt2">GC -188 MD2</option>
+  <option value="plns410n7">PLNS410N7</option>
+  <option value="273">273</option>
+  <option value="0550-12-12">0550-12-12</option>
+  <option value="32-2">32.2</option>
+  <option value="s1c188-md">S1C188-MD</option>
+  <option value="530">530</option>
+  <option value="170-22d">170-22D</option>
+  <option value="580">580</option>
+  <option value="bc-438-c">BC 438 C</option>
+  <option value="ddl5550na">DDL5550NA</option>
+  <option value="mp-200n">MP-200N</option>
+  <option value="100158">100158</option>
+  <option value="418">418</option>
+  <option value="gc-188md-dup">GC -188MD</option>
+  <option value="gk-68-alt2">GK 68</option>
+  <option value="174-140">174-140</option>
+  <option value="dl541-n7">DL541-N7</option>
+  <option value="550-16-26">550-16-26</option>
+  <option value="697">697</option>
+  <option value="dy-430e">DY-430E</option>
+  <option value="km-260a-75">KM-260A 75</option>
+  <option value="m-k-18">M K 18</option>
+  <option value="lk-1903">LK-1903</option>
+  <option value="l18f-m1">L18F-M1</option>
+  <option value="437">437</option>
+  <option value="ly2-630">LY2-630</option>
+  <option value="s-7200a-403">S-7200A 403</option>
+  <option value="ddl-5550n7">DDL-5550N7</option>
+  <option value="670">670</option>
+  <option value="9195">9195</option>
+  <option value="gc-188-md2-dup3">GC 188-MD2</option>
+  <option value="ddl-5550-3">DDL 5550-3</option>
+  <option value="581-121">581-121</option>
+  <option value="lk-1900">LK-1900</option>
+  <option value="kl-174-10fd">KL-174-10FD</option>
+  <option value="3704">3704</option>
+  <option value="274-140042">274-140042</option>
+  <option value="fd-8800-1d-wb0-dup">FD 8800-1D-WB0</option>
+  <option value="s-c-188-md2">S/C 188-MD2</option>
+  <option value="o-l-798-b">O/L 798 B</option>
+  <option value="gc-1088-c">G C -1088 C</option>
+  <option value="935-9406-alt">935-9046</option>
+  <option value="918-6-01">918-6/01</option>
+  <option value="gc-1918-mdz">GC -1918-MDZ</option>
+  <option value="d-73253">D 73253</option>
+  <option value="272-99009">272-99009</option>
+  <option value="lxz-630">LXZ 630</option>
+  <option value="275-142342">275-142342</option>
+  <option value="487-g">487 G</option>
+  <option value="c818-f-m1">C818 F-M1</option>
+  <option value="dln-5410-n7">DLN 5410-N7</option>
+  <option value="dln-s410-n7">DLN S410-N7</option>
+  <option value="3202">3202</option>
+  <option value="2438-6103">2438-6103</option>
+  <option value="9c188-md2">9C188-MD2</option>
+  <option value="t828-45-064m">T828-45-064M</option>
+  <option value="9c128-m">9C128-M</option>
+  <option value="l2-630">L*2-630</option>
+  <option value="215">215</option>
+  <option value="938">938</option>
+  <option value="km-250a75">KM-250A75</option>
+  <option value="kl-170-220">KL-170-220</option>
+  <option value="lbh-17905">LBH-17905</option>
+  <option value="l818f-m1-11">L818F-M1-11</option>
+  <option value="935-9046-6">935-9046-6</option>
+  <option value="fd8800-3d-wbt">FD8800-3D-WBT</option>
+  <option value="745-34-2a">745-34-2A</option>
+  <option value="gc188-md-2-alt3">GC188-MD 2</option>
+  <option value="veb-100-2">VEB-100-2</option>
+  <option value="1181">1181</option>
+  <option value="650">650</option>
+  <option value="333-712">333-712</option>
+  <option value="6279">6279</option>
+  <option value="745-34-2d">745-34-2D</option>
+  <option value="gc-188-md2-alt4">GC 188 MD2</option>
+  <option value="gc188md2-alt5">GC188MD2</option>
+  <option value="fd8800-1d-wbo">FD8800-1D-WBO</option>
+  <option value="610-10">610-10</option>
+  <option value="3204">3204</option>
+  <option value="1818fsm1">1818FSM1</option>
+  <option value="dln-900-ss">DLN-900-SS</option>
+  <option value="t8-28-45064m">T8-28-45064M</option>
+  <option value="dlu-5494-n7">DLU-5494-N7</option>
+  <option value="sps-8sb12011">SPS-8SB12011</option>
+  <option value="gs-18md-2">GS 18MD 2</option>
+  <option value="gs-18md2-alt">GS 18MD2</option>
+  <option value="935-9046-alt2">935-9046</option>
+  <option value="650-10">650-10</option>
+  <option value="ke436e">KE436E</option>
+  <option value="gc188md2-alt6">gc188md2</option>
+  <option value="gc188md-2-alt2">gc188md 2</option>
+  <option value="550-12">550-12</option>
+  <option value="3504">3504</option>
+  <option value="dlu-549-on-7-wb">dlu-549-on-7-wb</option>
+  <option value="gc-188-md2-alt7">gc 188-md2</option>
+  <option value="cm-356">cm-356</option>
+  <option value="6000d">6000d</option>
+  <option value="gc-188-md2-alt8">gc-188-md2</option>
+  <option value="sps-cb1201">sps/cb1201</option>
+  <option value="dnm-101-ss">dnm 101-ss</option>
+  <option value="fd8800-1dwbo">fd8800-1dwbo</option>
+  <option value="gc188-md2-alt9">gc188-md2</option>
+  <option value="dlu-5490n-7wb">dlu-5490n-7wb</option>
+  <option value="fd8800-1b-wbo">fd8800-1b-wbo</option>
+  <option value="gk-08">gk-08</option>
+  <option value="gk-68-alt3">gk-68</option>
+  <option value="2438">2438</option>
+  <option value="t-900bs">t-900bs</option>
+  <option value="fd8800-10-wbo">fd8800-10-wbo</option>
+  <option value="270">270</option>
+  <option value="fd88003d-wbt">fd88003d-wbt</option>
+  <option value="1t83">1t83</option>
+  <option value="dlu-s490n-7-wb">dlu-s490n-7-wb</option>
+  <option value="dlu-5490n-7-wb">dlu-5490n-7-wb</option>
+  <option value="dlu-5490-4">dlu-5490-4</option>
+  <option value="dlu-5490n7wb">dlu-5490n7wb</option>
+  <option value="6279-170017">6279-170017</option>
+  <option value="785dd">785dd</option>
+  <option value="693">693</option>
+  <option value="ddl-5550-3">ddl-5550-3</option>
+  <option value="540">540</option>
+  <option value="t828-42-064">t828-42-064</option>
+  <option value="jk-t19030">JK-T19030</option>
+  <option value="cm-357">CM-357</option>
+  <option value="km-250a">KM-250A</option>
+  <option value="fd8800-id-wbo">FD8800-ID-WBO</option>
+  <option value="437-c2c250-c273">437+C2C250:C273</option>
+  <option value="483">483</option>
+  <option value="463">463</option>
+  <option value="901">901</option>
+  <option value="m-250a-7s">M-250A-7S</option>
+  <option value="563">563</option>
+  <option value="550">550</option>
+  <option value="9834-14-31">9834-14/31</option>
+  <option value="dlu-5490n-1">DLU-5490N-1</option>
+  <option value="cm-351">CM-351</option>
+  <option value="fd8800-3d-wb0">FD8800-3D-WB0</option>
+  <option value="mj-3400">MJ-3400</option>
+  <option value="g-l-798-b">G L-798 B</option>
+  <option value="5300">5300</option>
+  <option value="3500">3500</option>
+  <option value="dlu-54-lon">DLU-54 LON</option>
+  <option value="3827">3827</option>
+  <option value="gc-1088-m">GC-1088-M</option>
+  <option value="sps-c-b120h">SPS/C-B120H</option>
+  <option value="ddl-5550n-7">DDL 5550N-7</option>
+  <option value="he-800a-3">HE-800A -3</option>
+  <option value="745">745</option>
+  <option value="t-828-45-064m">T-828-45-064M</option>
+  <option value="2100">2100</option>
+  <option value="785">785</option>
+  <option value="dy-438d">DY-438D</option>
+  <option value="gc-128-m">GC 128-M</option>
+  <option value="767">767</option>
+  <option value="7765">7765</option>
+  <option value="dmn-5420n-7">DMN-5420N-7</option>
+  <option value="gc6220m">GC6220M</option>
+  <option value="l818f-m1">L818F-M1</option>
+  <option value="kl170-22b">KL170-22B</option>
+  <option value="km-250a-75">KM-250A 75</option>
+  <option value="dl0-5490n-7">DL0-5490N-7</option>
+  <option value="lxz-630">LXZ-630</option>
+  <option value="kl-3100-b">KL-3100-B</option>
+  <option value="745-34-2b">745-34-2B</option>
+  <option value="4c188-md2">4C188-MD2</option>
+  <option value="cm-356-alt">CM-356</option>
+  <option value="ghgc188-md2">GHGC188-MD2</option>
+  <option value="57200a-403">57200A-403</option>
+  <option value="937-23">937-23</option>
+  <option value="518">518</option>
+  <option value="5501-16-26">5501-16-26</option>
+  <option value="0555-16-26">0555-16-26</option>
+  <option value="x-510">X-510</option>
+  <option value="679">679</option>
+  <option value="217">217</option>
+  <option value="gc-1888">GC-1888</option>
+  <option value="785dd-alt">785DD</option>
+  <option value="jk-t190313">JK-T190313</option>
+  <option value="st-9">ST-9</option>
+  <option value="103-258">103-258</option>
+  <option value="m0-3616">M0-3616</option>
+  <option value="gc-188-m02">GC-188-M02</option>
+  <option value="757">757</option>
+  <option value="1970">1970</option>
+  <option value="km-530-75">KM-530-75</option>
+  <option value="klk-1900-a-ss">KLK-1900 A-SS</option>
+  <option value="gn2000-5">GN2000-5</option>
+  <option value="9063">9063</option>
+  <option value="gc-20518-m">GC-20518-M</option>
+  <option value="gk-0058">GK-0058</option>
+  <option value="gc-0518-mc-0">GC-0518-MC-0</option>
+  <option value="mh-484">MH-484</option>
+  <option value="dlu-5490n">DLU-5490N</option>
+  <option value="gc-128-m">GC-128-M</option>
+  <option value="3000">3000</option>
+  <option value="km-250-75">KM-250-75</option>
+  <option value="gk-0058-3">GK 0058-3</option>
+  <option value="265">265</option>
+  <option value="gc-188-md2-alt10">GC -188-MD2</option>
+  <option value="old">OLD</option>
+  <option value="ke-430c-01">KE-430C-01</option>
+  <option value="103">103</option>
+  <option value="fd-8800-3d">FD-8800-3D</option>
+  <option value="uk3-b-430-e">UK3-B-430-E</option>
+  <option value="lk-560-4">LK-560-4</option>
+  <option value="103-180">103-180</option>
+  <option value="uk-11">UK-11</option>
+  <option value="4776">4776</option>
+  <option value="3202-1">3202-1</option>
+  <option value="dlm-5400n-7">DLM-5400N.7</option>
+  <option value="jk-t-388">JK-T-388</option>
+  <option value="171">171</option>
+  <option value="gk-058">GK-058</option>
+  <option value="ddl-5550">DDL 5550</option>
+  <option value="565">565</option>
+  <option value="jk-t-1903b">JK-T 1903B</option>
+  <option value="gc-188-m2">GC-188-M2</option>
+  <option value="jk-t1900b5">JK-T1900B5</option>
+  <option value="kl-560-11">KL-560-11</option>
+  <option value="737">737</option>
+  <option value="mk-18">MK-18</option>
+  <option value="g-n-2000-5">G N 2000-5</option>
+  <option value="7571">7571</option>
+  <option value="ex-13216-03">EX 13216-03</option>
+  <option value="g-c-185-md2">G C 185-MD2</option>
+  <option value="g-m-288">G M 288</option>
+  <option value="dmn-5420n-7">DMN-5420N 7</option>
+  <option value="jk-t1-903b">JK-T1 903B</option>
+  <option value="gk0058">GK0058</option>
+  <option value="gk-0058-a">GK 0058-A</option>
+  <option value="279">279</option>
+  <option value="gl-798a">GL-798A</option>
+  <option value="f-bmssu">F BMSSU</option>
+  <option value="gk-0058-5">GK-0058-5</option>
+  <option value="dy-430e">DY 430E</option>
+  <option value="103-170">103-170</option>
+  <option value="103-100">103-100</option>
+  <option value="257">257</option>
+  <option value="2cpsb-7800">2CPSB-7800</option>
+  <option value="173">173</option>
+  <option value="gm-288-302">GM-288-302</option>
+  <option value="1225-5">1225-5</option>
+  <option value="gm-288-5">GM 288-5</option>
+  <option value="dmn-5420n-7-alt2">DMN-54 20N-7</option>
+  <option value="lk-1903n">LK-1903N</option>
+  <option value="be-438c">BE-438C</option>
+  <option value="gc-20518-m">GC 20518-M</option>
+  <option value="gc128-m">GC128-M</option>
+  <option value="jk-8558w-1">JK-8558W-1</option>
+  <option value="gk-0058-3-alt2">GK-0058-3</option>
+  <option value="tk-8558-w">TK-8558 W</option>
+  <option value="r-a-pi-de">R A PI DE</option>
+  <option value="gk-0058-17">GK-0058-17</option>
+  <option value="jk-t1900bs">JK-T1900BS</option>
+  <option value="ke-432-b">KE-432-B</option>
+  <option value="s-7200a-405">S.7200A-405</option>
+  <option value="z-8560a-431">Z-8560A-431</option>
+  <option value="78500">78500</option>
+  <option value="jk-t-1903-b">JK-T-1903 B</option>
+  <option value="mk-118">MK 118</option>
+  <option value="ddl-5550n-7">DDL-5550N-7</option>
+  <option value="km-250a-78">KM-250A-78</option>
+  <option value="dmn-5420n-7-alt3">DMN 5420N-7</option>
+  <option value="g188-md2">G188-MD2</option>
+</select>
+
+      <label for="sewing-trs-assetCode">Write Asset code. <span class="required">*</span></label>
+      <input type="text" name="assetCode" id="sewing-trs-assetCode" placeholder="Your answer" required />
+
+      <label for="sewing-trs-problemdescription">Write Problem Description. <span class="required">*</span></label>
+      <input type="text" name="problemDescription" id="sewing-trs-problemdescription" placeholder="Your answer" required />
+
+      <label for="sewing-trs-rootCause">Select Root Cause <span class="required">*</span></label>
+<select name="rootCause" id="sewing-trs-rootCause" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="style-change">Style Change</option>
+  <option value="upper-looper-problem">Upper Looper Problem</option>
+  <option value="lower-looper-problem">Lower Looper Problem</option>
+  <option value="chain-looper-problem">Chain Looper Problem</option>
+  <option value="looper-problem">Looper Problem</option>
+  <option value="spreader-problem">Spreader Problem</option>
+  <option value="spreader-guide-problem">Spreader Guide Problem</option>
+  <option value="encoder-synchronizer-problem">Encoder Synchronizer Problem</option>
+  <option value="bearing-damage">Bearing Damage</option>
+  <option value="bearing-jam">Bearing Jam</option>
+  <option value="cooling-fan-not-working">Cooling Fan Not Working</option>
+  <option value="connection-problem">Connection Problem</option>
+  <option value="low-control-valve-problem">Low Control Valve Problem</option>
+  <option value="solenoid-valve-problem">Solenoid Valve Problem</option>
+  <option value="air-pipe-damage">Air Pipe Damage</option>
+  <option value="laser-light-problem">Laser Light Problem</option>
+  <option value="latch-wire-damage">Latch Wire Damage</option>
+  <option value="needle-guard-damage">Needle Guard Damage</option>
+  <option value="feed-dog-damage">Feed Dog Damage</option>
+  <option value="thread-guide-damage">Thread Guide Damage</option>
+  <option value="needle-plate-damage">Needle Plate Damage</option>
+  <option value="needle-bar-problem">Needle Bar Problem</option>
+  <option value="magnet-coil-problem">Magnet Coil Problem</option>
+  <option value="bush-damage">Bush Damage</option>
+  <option value="gear-problem">Gear Problem</option>
+  <option value="feeding-alignment">Feeding Alignment</option>
+  <option value="screw-damage">Screw Damage</option>
+  <option value="skip-stitch">Skip Stitch</option>
+  <option value="thread-cut">Thread Cut</option>
+  <option value="pressure-foot-lifting-problem">Pressure Foot Lifting Problem</option>
+  <option value="machine-not-working">Machine Not Working</option>
+  <option value="v-notch-problem">V Notch Problem</option>
+  <option value="puckering-problem">Puckering Problem</option>
+  <option value="fullness-problem">Fullness Problem</option>
+  <option value="loose-stitch">Loose Stitch</option>
+  <option value="program-not-working">Program Not Working</option>
+  <option value="sound-in-machine">Sound in Machine</option>
+  <option value="fabric-not-moving-properly">Fabric Not Moving Properly</option>
+  <option value="weaving-problem">Weaving Problem</option>
+  <option value="air-leakage-sound">Air Leakage Sound</option>
+  <option value="button-getting-damaged">Button Getting Damaged</option>
+  <option value="needle-breakage">Needle Breakage</option>
+  <option value="margin-uneven">Margin Uneven</option>
+  <option value="stacker-problem">Stacker Problem</option>
+  <option value="motor-sound">Motor Sound</option>
+  <option value="buttonhole-damage">Buttonhole Damage</option>
+  <option value="flap-uneven">Flap Uneven</option>
+  <option value="bone-uneven">Bone Uneven</option>
+  <option value="tape-problem">Tape Problem</option>
+  <option value="thread-trimming-problem">Thread Trimming Problem</option>
+  <option value="edge-cutting-problem">Edge Cutting Problem</option>
+  <option value="corner-cutting-problem">Corner Cutting Problem</option>
+  <option value="centre-cutting-problem">Centre Cutting Problem</option>
+  <option value="sensor-problem">Sensor Problem</option>
+  <option value="cylinder-problem">Cylinder Problem</option>
+  <option value="belt-problem">Belt Problem</option>
+  <option value="motor-problem">Motor Problem</option>
+  <option value="controller-problem">Controller Problem</option>
+  <option value="paddle-problem">Paddle Problem</option>
+  <option value="hook-set-problem">Hook Set Problem</option>
+  <option value="cutting-problem">Cutting Problem</option>
+  <option value="bobbin-problem">Bobbin Problem</option>
+  <option value="bobbin-case-problem">Bobbin Case Problem</option>
+  <option value="align-flap-loader">Align Flap Loader</option>
+  <option value="align-folder-clamp">Align Folder Clamp</option>
+  <option value="knee-lining-problem">Knee Lining Problem</option>
+  <option value="low-air-pressure">Low Air Pressure</option>
+  <option value="switch-problem">Switch Problem</option>
+  <option value="knife-damage">Knife Damage</option>
+  <option value="thread-tension-adjustment">Thread Tension Adjustment</option>
+  <option value="needle-point-damage">Needle Point Damage</option>
+  <option value="corner-knife-holder-damage">Corner Knife Holder Damage</option>
+  <option value="hook-timing-adjustment">Hook Timing Adjustment</option>
+  <option value="coupling-damage">Coupling Damage</option>
+  <option value="thread-in-hookset">Thread in Hookset / Hook</option>
+  <option value="thread-in-handwheel">Thread in Machine Handwheel</option>
+</select>
+
+      <label for="sewing-trs-date">Choose Date <span class="required">*</span></label>
+      <input type="date" name="date" id="sewing-trs-date" required />
+
+      <label for="sewing-trs-breakdownStartTime">Breakdown Start Time <span class="required">*</span></label>
+      <input type="time" name="breakdownStartTime" id="sewing-trs-breakdownStartTime" required />
+
+      <label for="sewing-trs-repairStartTime">Repair Start Time <span class="required">*</span></label>
+      <input type="time" name="repairStartTime" id="sewing-trs-repairStartTime" required />
+
+      <label for="sewing-trs-repairEndTime">Repair End Time <span class="required">*</span></label>
+      <input type="time" name="repairEndTime" id="sewing-trs-repairEndTime" required />
+
+      <label for="sewing-trs-totalBreakdownTime">Total Breakdown Time <span class="required">*</span></label>
+      <input type="text" name="totalBreakdownTime" id="sewing-trs-totalBreakdownTime" placeholder="Auto-calculated" readonly required />
+
+      <label for="sewing-trs-breakdownEndDate">Choose Breakdown End Date <span class="required">*</span></label>
+      <input type="date" name="breakdownEndDate" id="sewing-trs-breakdownEndDate" required />
+
+      <label for="sewing-trs-mechanicName">Select Mechanic Name <span class="required">*</span></label>
+<select name="mechanicName" id="sewing-trs-mechanicName" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="shiv-kumar-nc">Shiv Kumar NC</option>
+  <option value="e-shivashankara">E Shivashankara</option>
+  <option value="ananda-t">Ananda T</option>
+  <option value="madhu-kumar-a">Madhu Kumar A</option>
+  <option value="krishna-murthy">Krishna Murthy</option>
+  <option value="ashwathanarayana-tr">Ashwathanarayana TR</option>
+  <option value="sunil-balaji-attikar">Sunil Balaji Attikar</option>
+  <option value="pradeep-gowala">Pradeep Gowala</option>
+</select>
+
+
+      <label for="sewing-trs-sparePartsConsumed">Spare Parts Consumed <span class="required">*</span></label>
+      <select name="sparePartsConsumed" id="sewing-trs-sparePartsConsumed" class="searchable" required>
+        <option value="" disabled selected>Choose</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="sewing-trs-nameOfSpareParts">Name of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="nameOfSpareParts" id="sewing-trs-nameOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="sewing-trs-quantityOfSpareParts">Quantity of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="quantityOfSpareParts" id="sewing-trs-quantityOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="sewing-trs-remark">Remark</label>
+      <input type="text" name="remark" id="sewing-trs-remark" placeholder="Your answer" />
+
+      <div class="flex">
+        <button type="button" class="outline" onclick="backToDepartment()">Back</button>
+        <button type="submit" class="primary">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Pressing Form -->
+  <section id="pressing-form" class="form-section hidden">
+    <h2>Pressing Department</h2>
+    <form id="pressingForm" onsubmit="submitForm(event)" novalidate>
+      <!-- Same fields, IDs prefixed with pressing -->
+      <label for="pressing-line no.">Select Line no. <span class="required">*</span></label>
+<select name="section" id="pressing-line no." class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="bjkt-line-1">B/Jkt line no. 1</option>
+  <option value="bjkt-line-2">B/Jkt line no. 2</option>
+  <option value="bjkt-line-3">B/Jkt line no. 3</option>
+  <option value="bjkt-line-4">B/Jkt line no. 4</option>
+  <option value="bjkt-line-5">B/Jkt line no. 5</option>
+  <option value="bjkt-line-6">B/Jkt line no. 6</option>
+  <option value="bjkt-line-7">B/Jkt line no. 7</option>
+  <option value="bulk-vest-coat">Bulk Vest Coat</option>
+  <option value="mjkt-line-1">M/Jkt line no. 1</option>
+  <option value="mjkt-line-2">M/Jkt line no. 2</option>
+  <option value="mjkt-line-3">M/Jkt line no. 3</option>
+  <option value="mjkt-line-4">M/Jkt line no. 4</option>
+  <option value="mtm-vest-coat">MTM Vest Coat</option>
+  <option value="btrs-line-1">B/Trs line no. 1</option>
+  <option value="btrs-line-2">B/Trs line no. 2</option>
+  <option value="btrs-line-3">B/Trs line no. 3</option>
+  <option value="btrs-line-4">B/Trs line no. 4</option>
+  <option value="mtrs-line-1">M/Trs line no. 1</option>
+  <option value="mtrs-line-2">M/Trs line no. 2</option>
+  <option value="mtrs-line-3">M/Trs line no. 3</option>
+  <option value="mtrs-line-4">M/Trs line no. 4</option>
+</select>
+
+
+      <label for="pressing-operation">Select Operation <span class="required">*</span></label>
+<select name="operation" id="pressing-operation" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="collar-body-press">Collar & Body Press</option>
+  <option value="hanger-loop-press">Hanger Loop Press</option>
+  <option value="front-edge-open">Front Edge Open</option>
+  <option value="piping-press">Piping Press</option>
+  <option value="lapel-press">Lapel Press</option>
+  <option value="cap-open-press">Cap Open Press</option>
+  <option value="nipping-press">Nipping Press</option>
+  <option value="dart-press">Dart Press</option>
+  <option value="back-panel-press">Back Panel Press</option>
+  <option value="side-seam-inseam-open">Side Seam & Inseam Open</option>
+  <option value="extension-iron">Extension Iron</option>
+  <option value="waistband-iron">Waist Band Iron</option>
+  <option value="fly-iron">Fly Iron</option>
+  <option value="back-rise-iron">Back Rise Iron</option>
+  <option value="fusing">Fusing</option>
+  <option value="inseam-iron">Inseam Iron</option>
+  <option value="bone-pressing">Bone Pressing</option>
+  <option value="sleeve-open">Sleeve Open</option>
+  <option value="pocket-iron">Pocket Iron</option>
+  <option value="waistband-pressing">Waist Band Pressing</option>
+  <option value="front-body-pressing">Front Body Pressing</option>
+  <option value="sleeve-pressing">Sleeve Pressing</option>
+  <option value="back-body-press">Back Body Press</option>
+  <option value="nipping-mc">Nipping Machine</option>
+  <option value="blocking-press">Blocking Press</option>
+  <option value="touch-up-table">Touch Up Table</option>
+  <option value="waistband-iron-alt">Waist Band Iron</option>
+  <option value="felt-body-pressing-mc">Felt Body Pressing M/C</option>
+  <option value="elbow-press">Elbow Press</option>
+  <option value="inseam-press">Inseam Press</option>
+  <option value="macpi">MACPI</option>
+  <option value="lapel-pressing-mc">Lapel Pressing M/C</option>
+  <option value="inseam-pressing-mc">Inseam Pressing M/C</option>
+  <option value="collar-press">Collar Press</option>
+  <option value="bottom-press">Bottom Press</option>
+  <option value="side-seam">Side Seam</option>
+  <option value="button-press">Bottom Press</option>
+  <option value="pocket-press">Pocket Press</option>
+  <option value="lapel-pressing-brisay">Lapel Pressing (Brisay)</option>
+  <option value="armhole-cap-open">Armhole Cap Open</option>
+  <option value="flap-pressing-mc">Flap Pressing M/C</option>
+  <option value="front-back-position">Front Back Position</option>
+  <option value="lapel-press-macpi">Lapel Press (MACPI)</option>
+  <option value="front-back-press">Front & Back Press</option>
+  <option value="shoulder-press">Shoulder Press</option>
+  <option value="front-back">Front & Back</option>
+  <option value="dart-pressing">Dart Pressing</option>
+  <option value="pressing">Pressing</option>
+  <option value="touch-up-table-alt">Touch Up Table</option>
+  <option value="dennison-mc">Dennison M/C</option>
+  <option value="blocking-mc">Blocking Machine</option>
+  <option value="front-body">Front Body</option>
+  <option value="fusing-mc">Fusing M/C</option>
+  <option value="inseam-press-alt">Inseam Press</option>
+  <option value="front-pocket-waistband-iron">Front Pkt & Waist Band Iron</option>
+  <option value="waistband-lining">Waistband Lining</option>
+  <option value="plastic-stapler-attach">Plastic Stapler Attach</option>
+  <option value="waistband-lining-fusing-mc">Waistband Lining Fusing M/C</option>
+  <option value="front-edge-piping-iron">Front Edge Piping Iron</option>
+  <option value="topper">Topper</option>
+  <option value="side-seam-mc">Side Seam M/C</option>
+  <option value="back-pocket-press">Back Pocket Press</option>
+  <option value="waistband-fusing">Waistband Fusing</option>
+  <option value="inseam-pressing-machine">Inseam Pressing Machine</option>
+  <option value="back-packet-press">Back Packet Press</option>
+  <option value="waistband-fusing-mc">Waistband Fusing M/C</option>
+  <option value="macpi-side-pocket-iron">MACPI Side Pocket Iron</option>
+  <option value="nova-45">NOVA 45</option>
+  <option value="pocket-pressing">Pocket Pressing</option>
+  <option value="side-lining-iron">Side Lining Iron</option>
+  <option value="front-pocket-iron">Front Pocket Iron</option>
+  <option value="right-fly-iron">Right Ply Iron</option>
+  <option value="bk-fusing-press">Back Fusing Press</option>
+  <option value="w-b-fusing-press">Waistband Fusing Press</option>
+  <option value="front-pkt-iron">Front Pocket Iron</option>
+  <option value="macpi-back-pocket-pressing">MACPI Back Pocket Pressing</option>
+  <option value="auto-side-seam-pressing">Auto Side Seam Pressing</option>
+  <option value="inseam-iron-alt">Inseam Iron</option>
+  <option value="waistband-lining-pressing">Waistband Lining Pressing</option>
+  <option value="front-lining-iron">Front Lining Iron</option>
+  <option value="side-panel-press">Side Panel Press</option>
+  <option value="side-seam-pressing">Side Seam Pressing</option>
+  <option value="right-ply-iron">Right Ply Iron</option>
+  <option value="w-b-fusing-pressing">Waistband Fusing Pressing</option>
+  <option value="bk-pocket-pressing">Back Pocket Pressing</option>
+  <option value="pocket-iron-alt">Pocket Iron</option>
+  <option value="side-seam-press">Side Seam Press</option>
+  <option value="inseam-mc">Inseam M/C</option>
+  <option value="auto-inseam-machine">Auto Inseam Machine</option>
+  <option value="fusing-iron">Fusing Iron</option>
+  <option value="welting-press">Welting Press</option>
+  <option value="seam-open">Seam Open</option>
+  <option value="carousel-legger">Carousel Legger</option>
+  <option value="double-legger">Double Legger</option>
+  <option value="single-legger">Single Legger</option>
+  <option value="thread-checking-mc">Thread Checking M/C</option>
+  <option value="lining-iron">Lining Iron</option>
+  <option value="piping-iron">Piping Iron</option>
+  <option value="frt-lining-iron">Front Lining Iron</option>
+  <option value="loop-iron">Loop Iron</option>
+  <option value="front-piping-iron">Front Piping Iron</option>
+  <option value="armhole-iron">Armhole Iron</option>
+  <option value="dart-iron">Dart Iron</option>
+  <option value="side-lining-press">Side Lining Press</option>
+  <option value="waistband-lining-iron">Waistband Lining Iron</option>
+  <option value="waistband-construction">Waistband Construction</option>
+</select>
+
+      <label for="pressing-machineMake">Select Machine Make <span class="required">*</span></label>
+<select name="machineMake" id="pressing-machineMake" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="macpi">Macpi</option>
+  <option value="randd">R&D</option>
+  <option value="weishi">Weishi</option>
+  <option value="indupress">Indupress</option>
+  <option value="hashima">Hashima</option>
+  <option value="oriental">Oriental</option>
+  <option value="namato">Namato</option>
+  <option value="sussmann">Sussmann</option>
+  <option value="ramsons">Ramsons</option>
+  <option value="brisay">Brisay</option>
+  <option value="lovia">Lovia</option>
+  <option value="sakhoo">Sakhoo</option>
+  <option value="sunshine">Sunshine</option>
+  <option value="hoffman">Hoffman</option>
+  <option value="fuji">Fuji</option>
+  <option value="amitrax">Amitrax</option>
+  <option value="dennison">Dennison</option>
+</select>
+
+
+      <label for="pressing-modelNo.">Write Model No. <span class="required">*</span></label>
+      <input type="text" name="modelNo" id="pressing-modelNo." placeholder="Your answer" required />
+
+      <label for="pressing-assetCode">Write Asset code. <span class="required">*</span></label>
+      <input type="text" name="assetCode" id="pressing-assetCode" placeholder="Your answer" required />
+
+      <label for="pressing-problemDescription">Write Problem Description. <span class="required">*</span></label>
+      <input type="text" name="problemDescription" id="pressing-problemDescription" placeholder="Your answer" required />
+
+      <label for="pressing-rootCause">Select Root Cause <span class="required">*</span></label>
+<select name="rootCause" id="pressing-rootCause" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="smps-problem">SMPS Problem</option>
+  <option value="transformer-problem">Transformer Problem</option>
+  <option value="relay-problem">Relay Problem</option>
+  <option value="plc-problem">PLC Problem</option>
+  <option value="fuse-problem">Fuse Problem</option>
+  <option value="vacuum-valve-seal-problem">Vacuum Valve Seal Problem</option>
+  <option value="vacuum-valve-spring-problem">Vacuum Valve Spring Problem</option>
+  <option value="vacuum-valve-shaft-problem">Vacuum Valve Shaft Problem</option>
+  <option value="vacuum-valve-shaft-circlip-problem">Vacuum Valve Shaft Circlip Problem</option>
+  <option value="pressure-down">Pressure Down</option>
+  <option value="steam-valve-problem">Steam Valve Problem</option>
+  <option value="steam-solenoid-problem">Steam Solenoid Problem</option>
+  <option value="solenoid-problem">Solenoid Problem</option>
+  <option value="controller-problem">Controller Problem</option>
+  <option value="solenoid-coil-problem">Solenoid Coil Problem</option>
+  <option value="sensor-problem">Sensor Problem</option>
+  <option value="position-limit-switch-problem">Position Limit Switch Problem</option>
+  <option value="photocell-not-working">Photocell Not Working</option>
+  <option value="quick-exhaust-valve-problem">Quick Exhaust Valve Problem</option>
+  <option value="cylinder-problem">Cylinder Problem</option>
+  <option value="iron-box-thermostat-problem">Iron Box Thermostat Problem</option>
+  <option value="iron-box-micro-switch-problem">Iron Box Micro Switch Problem</option>
+  <option value="iron-box-heater-problem">Iron Box Heater Problem</option>
+  <option value="iron-box-base-problem">Iron Box Base Problem</option>
+  <option value="teflon-shoe-problem">Teflon Shoe Problem</option>
+  <option value="wire-problem">Wire Problem</option>
+  <option value="silicon-steam-hose-problem">Silicon Steam Hose Problem</option>
+  <option value="knob-problem">Knob Problem</option>
+  <option value="handle-problem">Handle Problem</option>
+  <option value="plunger-valve-set">Plunger Valve Set</option>
+  <option value="lever-switch-problem">Lever Switch Problem</option>
+  <option value="pressure-switch-problem">Pressure Switch Problem</option>
+  <option value="foot-pedal-problem">Foot Pedal Problem</option>
+  <option value="air-pressure-low">Air Pressure Low</option>
+  <option value="foam-felt-and-fabric-hardened">Foam, Felt & Fabric Hardened</option>
+  <option value="belt-problem">Belt Problem</option>
+  <option value="bearing-problem">Bearing Problem</option>
+  <option value="pressure-roller-problem">Pressure Roller Problem</option>
+  <option value="potentiometer-problem">Potentiometer Problem</option>
+  <option value="heater-problem">Heater Problem</option>
+  <option value="cooling-fan-problem">Cooling Fan Problem</option>
+  <option value="dust-inside">Dust Inside</option>
+  <option value="upgradation">Upgradation</option>
+  <option value="broken-wire">Broken The Wire</option>
+  <option value="switch-changed">Switch Changed</option>
+  <option value="life-span-over">Life Span Over</option>
+  <option value="contactor-changed">Contactor Changed</option>
+  <option value="rubber-gasket-life-span-over">Rubber Gasket Life Span Over</option>
+  <option value="plunger-changed">Plunger Changed</option>
+  <option value="teflon-gasket-life-span-over">Teflon Gasket Life Span Over</option>
+  <option value="coil-changed">Coil Changed</option>
+  <option value="fabric-change">Fabric Change</option>
+  <option value="oil-refilling">Oil Refilling</option>
+  <option value="plunger-changed-alt">Plunger Changed</option>
+  <option value="thermostat-life-span-over">Thermostat Life Span Over</option>
+  <option value="contact-life-span-over">Contact Life Span Over</option>
+  <option value="main-steam-pressure-low">Main Steam Pressure Low</option>
+  <option value="thermostat-life-span-over-alt">Thermostat Life Span Over</option>
+  <option value="safety-ground-wire-broken">Safety Ground Wire Broken</option>
+  <option value="wire-broken">Wire Broken</option>
+  <option value="dust-choked">Dust Choked</option>
+  <option value="broken-hose-pipe-solenoid-loose">Broken Hose Pipe & Solenoid Loose</option>
+  <option value="new-style-fabric-setting">New Style Fabric Setting</option>
+  <option value="limit-switch-life-span-over">Limit Switch Life Span Over</option>
+  <option value="broken-knife">Broken Knife</option>
+  <option value="plc-changing-for-new">PLC Changing For New</option>
+  <option value="kit-of-gasket-life-span-over">Kit of Gasket Life Span Over</option>
+  <option value="moving-bolt-and-nut-changed">Moving Bolt & Nut Changed</option>
+  <option value="grip-plate-stud-new-fixing">Grip Plate Stud New Fixing</option>
+  <option value="voltage-fluctuation">Voltage Fluctuation</option>
+  <option value="air-wall-problem">Air Wall Problem</option>
+  <option value="iron-box-water-leak">Iron Box Water Is Coming</option>
+  <option value="lever-switch-changed-alt">Lever Switch Changed</option>
+  <option value="plate-not-working">Plate Not Working</option>
+  <option value="loose-connection-in-pc-board-wire">Loose Connection in PC Board Wire</option>
+  <option value="overheat-contactor">Overheat Contactor</option>
+  <option value="push-button-problem">Push Button Problem</option>
+  <option value="vacuum-not-coming">Vacuum Not Coming</option>
+  <option value="mesh-life-span-over">Mesh Life Span Over</option>
+  <option value="heater-and-thermostat-changed">Heater & Thermostat Changed</option>
+  <option value="servo-valve-and-24volt-dc-coil-change">Servo Valve and 24 Volt D.C Coil Change</option>
+  <option value="quality-issues">Quality Issues</option>
+  <option value="vacuum-low">Vacuum Low</option>
+  <option value="iron-box-wire-damage">Iron Box Wire Damage</option>
+  <option value="impeller-broken-changed">Impeller Broken Changed</option>
+  <option value="setting-the-coil">Setting The Coil</option>
+  <option value="broken-the-solenoid-clamp">Broken The Solenoid Clamp</option>
+  <option value="clutch-problem">Clutch Problem</option>
+  <option value="quick-exhaust-valve-seal-changed">Quick Exhaust Valve Seal Changed</option>
+  <option value="thermo-fuse-life-span-over">Thermo Fuse Life Span Over</option>
+  <option value="kit-of-gasket-broken">Kit of Gasket Broken</option>
+  <option value="broken-the-wire-and-handle">Broken The Wire & Handle</option>
+  <option value="nrv-not-working">NRV Not Working</option>
+  <option value="vacuum-pipe-changed">Vacuum Pipe Changed</option>
+  <option value="broken">Broken</option>
+  <option value="vacuum-valve-oring-change">Vacuum Valve O-Ring Change</option>
+  <option value="vacuum-valve-shaft-change">Vacuum Valve Shaft Change</option>
+  <option value="iron-table-fabric-change">Iron Table Fabric Change</option>
+  <option value="thermost-changed">Thermost Changed</option>
+  <option value="iron-table-foam-and-felt-change">Iron Table Foam & Felt Change</option>
+  <option value="foam-life-span-over">Foam Life Span Over</option>
+  <option value="plunger-change">Plunger Change</option>
+  <option value="push-button-switch-broken">Push Button Switch Broken</option>
+  <option value="vacuum-valve-oring-changed">Vacuum Valve O-Ring Changed</option>
+  <option value="overheat-lso">Overheat LSO</option>
+  <option value="belt-life-span-over">Belt Life Span Over</option>
+  <option value="broken-changed">Broken Changed</option>
+  <option value="potential-meter-changed">Potential Meter Changed</option>
+  <option value="main-switch-broken">Main Switch Broken</option>
+  <option value="micro-switch-changed">Micro Switch Changed</option>
+  <option value="limit-switch-changed">Limit Switch Changed</option>
+  <option value="frl-broken">FRL Broken</option>
+  <option value="bearing-changed">Bearing Changed</option>
+  <option value="motor-drive-problem">Motor Drive Problem</option>
+  <option value="plunger-valve-set-change">Plunger Valve Set Change</option>
+  <option value="fabric-changed">Fabric Changed</option>
+  <option value="silicon-pipe-broken">Silicon Pipe Broken</option>
+  <option value="fabric-and-foam-changed">Fabric & Foam Changed</option>
+  <option value="changed-the-relay">Changed The Relay</option>
+  <option value="thermostat-changed">Thermostat Changed</option>
+  <option value="teflon-steam-hose-broken">Teflon Steam Hose Broken</option>
+  <option value="teflon-gasket-changed">Teflon Gasket Changed</option>
+  <option value="resistance-life-span-over">Resistance Life Span Over</option>
+  <option value="iron-box-thermostator-changed">Iron Box Thermostator Changed</option>
+  <option value="steam-pipe-changed">Steam Pipe Changed</option>
+  <option value="thermo-problem-changed">Thermo Problem Changed</option>
+  <option value="foot-pedal-micro-switch-problem">Foot Pedal Micro Switch Problem</option>
+  <option value="limit-switch-problem">Limit Switch Problem</option>
+  <option value="vacuum-valve-oring-changed">Vacuum Valve O-Ring Changed</option>
+  <option value="steam-hose-pipe-changed">Steam Hose Pipe Changed</option>
+  <option value="low-vacuum">Low Vacuum</option>
+  <option value="kit-of-gasket-changed">Kit of Gasket Changed</option>
+  <option value="thermo-start-life-span-over">Thermo Start Life Span Over</option>
+  <option value="thermofuse-life-span-over">Thermofuse Life Span Over</option>
+  <option value="broken-the-handle">Broken The Handle</option>
+  <option value="sponging-valve-changing">Sponging Valve Changing</option>
+  <option value="iron-box-changed">Iron Box Changed</option>
+  <option value="pressure-switch-problem">Pressure Switch Problem</option>
+  <option value="heater-life-span-over">Heater Life Span Over</option>
+  <option value="bearing-life-span-over">Bearing Life Span Over</option>
+  <option value="handle-broken-changing">Handle Broken Changing</option>
+  <option value="wire-broken-changed">Wire Broken Changed</option>
+  <option value="base-changed">Base Changed</option>
+  <option value="thermostat-changed-alt">Thermostat Changed</option>
+  <option value="bearing-changing">Bearing Changing</option>
+  <option value="iron-box-wire-problem">Iron Box Wire Problem</option>
+  <option value="contactor-life-span-over">Contactor Life Span Over</option>
+  <option value="pipe-broken-changed">Pipe Broken Changed</option>
+  <option value="switch-contact-broken">Switch Contact Broken</option>
+  <option value="changed-the-remote-switch">Changed The Remote Switch</option>
+  <option value="main-steam-not-coming">Main Steam Not Coming</option>
+  <option value="speed-controller-changed">Speed Controller Changed</option>
+  <option value="single-pole-mcb-changed">Single Pole MCB Changed</option>
+  <option value="thermostat-life-span-over-alt2">Thermostat Life Span Over</option>
+  <option value="no-nc-switch-problem">NO/NC Switch Problem</option>
+  <option value="pressure-switch-problem-alt">Pressure Switch Problem</option>
+  <option value="iron-box-handle-changed">Iron Box Handle Changed</option>
+  <option value="resistor-changed">Resistor Changed</option>
+  <option value="iron-box-thermostater-problem">Iron Box Thermostater Problem</option>
+  <option value="quality-problem">Quality Problem</option>
+  <option value="rubber-gasket-and-coil-life-span-over">Rubber Gasket & Coil Life Span Over</option>
+  <option value="loose-connection">Loose Connection</option>
+  <option value="iron-box-cable-change">Iron Box Cable Change</option>
+  <option value="thermost-problem">Thermost Problem</option>
+  <option value="oring-damage">O-Ring Damage</option>
+  <option value="moving-time-vibration">Moving Time Vibration</option>
+  <option value="sponge-wall-problem">Sponge Wall Problem</option>
+  <option value="micro-switch-problem">Micro Switch Problem</option>
+  <option value="iron-box-micro-switch">Iron Box Micro Switch</option>
+  <option value="heater-changed">Heater Changed</option>
+  <option value="thermo-start-changed">Thermo Start Changed</option>
+  <option value="thermo-start-problem">Thermo Start Problem</option>
+  <option value="carbon-bush-motor-problem">Carbon Bush Motor Problem</option>
+  <option value="overheat-contact-broken">Overheat Contact Broken</option>
+</select>
+
+
+      <label for="pressing-date">Choose Date <span class="required">*</span></label>
+      <input type="date" name="date" id="pressing-date" required />
+
+      <label for="pressing-breakdownStartTime">Breakdown Start Time <span class="required">*</span></label>
+      <input type="time" name="breakdownStartTime" id="pressing-breakdownStartTime" required />
+
+      <label for="pressing-repairStartTime">Repair Start Time <span class="required">*</span></label>
+      <input type="time" name="repairStartTime" id="pressing-repairStartTime" required />
+
+      <label for="pressing-repairEndTime">Repair End Time <span class="required">*</span></label>
+      <input type="time" name="repairEndTime" id="pressing-repairEndTime" required />
+
+      <label for="pressing-totalBreakdownTime">Total Breakdown Time <span class="required">*</span></label>
+      <input type="text" name="totalBreakdownTime" id="pressing-totalBreakdownTime" placeholder="Auto-calculated" readonly required />
+
+      <label for="pressing-breakdownEndDate">Choose Breakdown End Date <span class="required">*</span></label>
+      <input type="date" name="breakdownEndDate" id="pressing-breakdownEndDate" required />
+
+      <label for="pressing-mechanicName">Select Mechanic Name <span class="required">*</span></label>
+<select name="mechanicName" id="pressing-mechanicName" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="keshava-murthy-m">Keshava Murthy M</option>
+  <option value="sundresh-ts">Sundresh TS</option>
+  <option value="raju-majhi">Raju Majhi</option>
+  <option value="dileep-kumar">Dileep Kumar</option>
+  <option value="vishwanatha">Vishwanatha</option>
+  <option value="sandeep-kumar-singh">Sandeep Kumar Singh</option>
+</select>
+
+
+      <label for="pressing-sparePartsConsumed">Spare Parts Consumed <span class="required">*</span></label>
+      <select name="sparePartsConsumed" id="pressing-sparePartsConsumed" class="searchable" required>
+        <option value="" disabled selected>Choose</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="pressing-nameOfSpareParts">Name of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="nameOfSpareParts" id="pressing-nameOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="pressing-quantityOfSpareParts">Quantity of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="quantityOfSpareParts" id="pressing-quantityOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="pressing-remark">Remark</label>
+      <input type="text" name="remark" id="pressing-remark" placeholder="Your answer" />
+
+      <div class="flex">
+        <button type="button" class="outline" onclick="backToDepartment()">Back</button>
+        <button type="submit" class="primary">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Utility Form -->
+  <section id="utility-form" class="form-section hidden">
+    <h2>Utility Department</h2>
+    <form id="utilityForm" onsubmit="submitForm(event)" novalidate>
+      <!-- Same fields, IDs prefixed with utility -->
+      <label for="utility-section">Select Section <span class="required">*</span></label>
+<select name="section" id="utility-section" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="electrical">Electrical</option>
+  <option value="boiler">Boiler</option>
+  <option value="compressor">Compressor</option>
+  <option value="store">Store</option>
+  <option value="stp">STP</option>
+</select>
+
+
+      <label for="utility-operation">Select Operation <span class="required">*</span></label>
+<select name="operation" id="utility-operation" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="water-purification">Water Purification</option>
+  <option value="stabilizer">Stabilizer</option>
+  <option value="panel">Panel</option>
+  <option value="compressed-air-generator">Compressed Air Gen</option>
+  <option value="suction-generator">Suction Gen</option>
+  <option value="steam-generation">Steam Generation</option>
+  <option value="water-recycling">Water Recycling</option>
+  <option value="ups">UPS</option>
+  <option value="ac">AC</option>
+  <option value="lift">LIFT</option>
+  <option value="cooler">Cooler</option>
+</select>
+
+
+      <label for="utility-machineMake">Select Machine Make <span class="required">*</span></label>
+<select name="machineMake" id="utility-machineMake" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="gmmco">Gmmco</option>
+  <option value="kaeser">Kaeser</option>
+  <option value="atlas-copco">Atlas Copco</option>
+  <option value="1250-kva">1250 KVA</option>
+  <option value="250-kva">250 KVA</option>
+</select>
+
+
+     <label for="utility-modelNo">Enter Model No. <span class="required">*</span></label>
+     <input type="text" name="modelNo" id="utility-modelNo" placeholder="Enter model number" required>
+
+
+      <label for="utility-assetCode">Write Asset code. <span class="required">*</span></label>
+      <input type="text" name="assetCode" id="utility-assetCode" placeholder="Your answer" required />
+
+      <label for="utility-problemDescription">Write Problem Description. <span class="required">*</span></label>
+      <input type="text" name="problemDescription" id="utility-problemDescription" placeholder="Your answer" required />
+
+      <label for="utility-rootCause">Select Root Cause <span class="required">*</span></label>
+<select name="rootCause" id="utility-rootCause" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="mechanical-failure">Mechanical Failure</option>
+  <option value="electrical-issue">Electrical Issue</option>
+  <option value="operator-error">Operator Error</option>
+  <option value="maintenance-issue">Maintenance Issue</option>
+  <option value="compressor-trip">Compressor Trip</option>
+  <option value="oil-cooler-block">Oil Cooler Block</option>
+  <option value="air-filter-block">Air Filter Block</option>
+  <option value="compressor-screw-element-problem">Compressor Screw Element Problem</option>
+  <option value="coupling-broken">Coupling Broken</option>
+  <option value="dryer-not-working">Dryer Not Working</option>
+  <option value="back-pressure">Back Pressure</option>
+  <option value="temperature-sensor-problem">Temperature Sensor Problem</option>
+  <option value="pressure-switch-problem">Pressure Switch Problem</option>
+  <option value="controller-problem">Controller Problem</option>
+  <option value="compressor-oil-filter-problem">Compressor Oil Filter Problem</option>
+  <option value="battery-problem">Battery Problem</option>
+  <option value="frequency-adjustment">Frequency Adjustment</option>
+  <option value="radiator-blockage">Radiator Blockage</option>
+  <option value="water-level-low">Water Level Low</option>
+  <option value="oil-level-low">Oil Level Low</option>
+  <option value="exiter-problem">Exiter Problem</option>
+  <option value="oil-pressure-problem">Oil Pressure Problem</option>
+  <option value="belt-broken">Belt Broken</option>
+  <option value="belt-slip">Belt Slip</option>
+  <option value="fuel-filter-blockage">Fuel Filter Blockage</option>
+  <option value="moisture-filter-element-problem">Moisture Filter Element Problem</option>
+  <option value="low-fuel-level">Low Fuel Level</option>
+  <option value="stabilizer-trip">Stabilizer Trip</option>
+  <option value="machine-settings-problem">Machine Settings Problem</option>
+  <option value="mccb-problem">MCCB Problem</option>
+  <option value="under-voltage">Under Voltage</option>
+  <option value="single-phase-power">Single Phase Power</option>
+  <option value="neutral-failure">Neutral Failure</option>
+  <option value="earthing-failure">Earthing Failure</option>
+  <option value="starter-problem">Starter Problem</option>
+  <option value="membrane-choke">Membrane Choke</option>
+  <option value="water-cartridge-choke">Water Cartridge Choke</option>
+  <option value="id-fan-problem">ID Fan Problem</option>
+  <option value="fd-fan">FD Fan</option>
+  <option value="water-feed-pump-problem">Water Feed Pump Problem</option>
+  <option value="mobrey-problem">Mobrey Problem</option>
+  <option value="safety-valve-leakage">Safety Valve Leakage</option>
+  <option value="door-interlock-problem">Door Interlock Problem</option>
+  <option value="overload-relay-trip">Overload Relay Trip</option>
+  <option value="motor-problem">Motor Problem</option>
+  <option value="loose-contact">Loose Contact</option>
+  <option value="loose-connection">Loose Connection</option>
+  <option value="blower-problem">Blower Problem</option>
+  <option value="condenser-block">Condenser Block</option>
+  <option value="problem-in-compressor">Problem in Compressor</option>
+  <option value="cooling-fan-problem">Cooling Fan Problem</option>
+</select>
+
+
+      <label for="utility-date">Choose Date <span class="required">*</span></label>
+      <input type="date" name="date" id="utility-date" required />
+
+      <label for="utility-breakdownStartTime">Breakdown Start Time <span class="required">*</span></label>
+      <input type="time" name="breakdownStartTime" id="utility-breakdownStartTime" required />
+
+      <label for="utility-repairStartTime">Repair Start Time <span class="required">*</span></label>
+      <input type="time" name="repairStartTime" id="utility-repairStartTime" required />
+
+      <label for="utility-repairEndTime">Repair End Time <span class="required">*</span></label>
+      <input type="time" name="repairEndTime" id="utility-repairEndTime" required />
+
+      <label for="utility-totalBreakdownTime">Total Breakdown Time <span class="required">*</span></label>
+      <input type="text" name="totalBreakdownTime" id="utility-totalBreakdownTime" placeholder="Auto-calculated" readonly required />
+
+      <label for="utility-breakdownEndDate">Choose Breakdown End Date <span class="required">*</span></label>
+      <input type="date" name="breakdownEndDate" id="utility-breakdownEndDate" required />
+
+      <label for="utility-mechanicName">Select Mechanic Name <span class="required">*</span></label>
+<select name="mechanicName" id="utility-mechanicName" class="searchable" required>
+  <option value="" disabled selected>Choose</option>
+  <option value="harish-m">Harish M</option>
+  <option value="shivan-raj">Shivan Raj</option>
+  <option value="govindappa-m">Govindappa M</option>
+  <option value="sathish-cg">Sathish CG</option>
+  <option value="shekappa-pamavinakai-v">Shekappa Pamavinakai V</option>
+</select>
+
+
+      <label for="utility-sparePartsConsumed">Spare Parts Consumed <span class="required">*</span></label>
+      <select name="sparePartsConsumed" id="utility-sparePartsConsumed" class="searchable" required>
+        <option value="" disabled selected>Choose</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="utility-nameOfSpareParts">Name of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="nameOfSpareParts" id="utility-nameOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="utility-quantityOfSpareParts">Quantity of Spare Parts <span class="required">*</span></label>
+      <input type="text" name="quantityOfSpareParts" id="utility-quantityOfSpareParts" placeholder="Your answer" disabled />
+
+      <label for="utility-remark">Remark</label>
+      <input type="text" name="remark" id="utility-remark" placeholder="Your answer" />
+
+      <div class="flex">
+        <button type="button" class="outline" onclick="backToDepartment()">Back</button>
+        <button type="submit" class="primary">Submit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Placeholder for departments not yet implemented -->
+  <section id="placeholder-step" class="form-section hidden">
+    <h2 id="placeholder-dept-name"></h2>
+    <p style="text-align:center;">Form for this department is not yet implemented.</p>
+    <button class="outline" onclick="backToDepartment()">Back</button>
+  </section>
+
+  <!-- Scripts -->
+
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+  <script>
+    const departmentSelect = document.getElementById('department');
+    const departmentStep = document.getElementById('department-step');
+
+    const sectionsByDepartment = {
+      'cutting-spreading': document.getElementById('cutting-spreading-form'),
+      'sewing-jkt': document.getElementById('sewing-jkt-form'),
+      'sewing-trs': document.getElementById('sewing-trs-form'),
+      'pressing': document.getElementById('pressing-form'),
+      'utility': document.getElementById('utility-form')
+    };
+
+    const placeholderStep = document.getElementById('placeholder-step');
+    const placeholderDeptName = document.getElementById('placeholder-dept-name');
+
+// Collect spare parts inputs, selects, and quantity per department
+const sparePartsNames = {};
+const sparePartsQuantities = {};
+const sparePartsSelects = {};
+
+Object.entries(sectionsByDepartment).forEach(([dept, section]) => {
+  if (!section) return;
+  const form = section.querySelector('form');
+  if (!form) return;
+  sparePartsNames[dept] = form.querySelector('input[name="nameOfSpareParts"]');
+  sparePartsQuantities[dept] = form.querySelector('input[name="quantityOfSpareParts"]');
+  sparePartsSelects[dept] = form.querySelector('select[name="sparePartsConsumed"]');
+});
+
+let choicesInstances = [];
+
+// Calculate difference in minutes between two times
+function calculateMinutesDiff(startTime, endTime) {
+  if (!startTime || !endTime) return '';
+    const [sh, sm] = startTime.split(':').map(Number);
+    const [eh, em] = endTime.split(':').map(Number);
+    const now = new Date();
+    let start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), sh, sm);
+    let end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), eh, em);
+    if (end < start) end.setDate(end.getDate() + 1);
+    const diffMs = end - start;
+    return Math.round(diffMs / 60000);
+  }
+
+  // Setup auto updating of total breakdown time
+  function setupAutoTotalTime(formPrefix) {
+    const startInput = document.getElementById(formPrefix + '-breakdownStartTime');
+    const endInput = document.getElementById(formPrefix + '-repairEndTime');
+    const totalInput = document.getElementById(formPrefix + '-totalBreakdownTime');
+    if (!startInput || !endInput || !totalInput) return;
+
+    const update = () => {
+      const diff = calculateMinutesDiff(startInput.value, endInput.value);
+      totalInput.value = diff !== '' ? diff + ' minutes' : '';
+    };
+    startInput.addEventListener('input', update);
+    endInput.addEventListener('input', update);
+  }
+
+    // Init Choices.js and handle toggling spare parts name input enabled/disabled
+    function initChoices() {
+  choicesInstances.forEach(c => c.destroy());
+  choicesInstances = [];
+
+  document.querySelectorAll('select.searchable').forEach(select => {
+    const choice = new Choices(select, {
+      searchEnabled: true,
+      itemSelectText: '',
+      shouldSort: false
+    });
+    choicesInstances.push(choice);
+
+    choice.passedElement.element.addEventListener('change', ev => {
+      const el = ev.target;
+      Object.entries(sparePartsSelects).forEach(([dept, s]) => {
+        if (el === s) {
+          const nameInput = sparePartsNames[dept];
+          const qtyInput = sparePartsQuantities[dept];
+          if (el.value === 'yes') {
+            if (nameInput) { nameInput.disabled = false; nameInput.required = true; nameInput.focus(); }
+            if (qtyInput)  { qtyInput.disabled = false; qtyInput.required = true; }
+          } else {
+            if (nameInput) { nameInput.value = ''; nameInput.disabled = true; nameInput.required = false; }
+            if (qtyInput)  { qtyInput.value = ''; qtyInput.disabled = true; qtyInput.required = false; }
+          }
+        }
+      });
+    });
+  });
+}
+
+    function nextStep() {
+      const selected = departmentSelect.value;
+      if (!selected) {
+        alert('Please select a department.');
+        return;
+      }
+      departmentStep.classList.add('hidden');
+
+      Object.values(sectionsByDepartment).forEach(sec => sec.classList.add('hidden'));
+      placeholderStep.classList.add('hidden');
+
+      if (sectionsByDepartment[selected]) {
+        sectionsByDepartment[selected].classList.remove('hidden');
+      } else {
+        placeholderDeptName.textContent = selected.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) + " Department";
+        placeholderStep.classList.remove('hidden');
+      }
+    }
+
+    function backToDepartment() {
+      departmentStep.classList.remove('hidden');
+      Object.values(sectionsByDepartment).forEach(sec => {
+        const form = sec.querySelector('form');
+        if (form) form.reset();
+        sec.classList.add('hidden');
+        // Disable all spare parts name inputs on reset
+        const input = sec.querySelector('input[name="nameOfSpareParts"]');
+        if (input) {
+          input.disabled = true;
+          input.required = false;
+        }
+      });
+      placeholderStep.classList.add('hidden');
+    }
+
+    function submitForm(event) {
+  event.preventDefault();
+  const form = event.target;
+
+  const spareSelect = form.querySelector('select[name="sparePartsConsumed"]');
+  const nameInput = form.querySelector('input[name="nameOfSpareParts"]');
+  const qtyInput = form.querySelector('input[name="quantityOfSpareParts"]');
+  if (spareSelect && spareSelect.value === 'yes') {
+    if (!nameInput || !nameInput.value.trim()) {
+      alert('Please enter the name of spare parts.');
+      if (nameInput) nameInput.focus();
+      return;
+    }
+    if (!qtyInput || !qtyInput.value.trim()) {
+      alert('Please enter the quantity of spare parts.');
+      if (qtyInput) qtyInput.focus();
+      return;
+    }
+  }
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+      // Collect form data
+      const dataObj = {};
+      for (const el of form.elements) {
+        if (el.name && !el.disabled) dataObj[el.name] = el.value.trim();
+      }
+
+      // Determine department from form id
+      let department = "";
+      switch(form.id){
+        case 'cuttingForm': department = "Cutting & Spreading"; break;
+        case 'sewingJktForm': department = "Sewing Jkt"; break;
+        case 'sewingTrsForm': department = "Sewing Trs"; break;
+        case 'pressingForm': department = "Pressing"; break;
+        case 'utilityForm': department = "Utility"; break;
+        default: department = departmentSelect.value || "Unknown";
+      }
+      dataObj.department = department;
+
+      // Prepare data for POST
+      const postData = new URLSearchParams();
+      for (const key in dataObj) postData.append(key, dataObj[key]);
+
+      // Replace with your actual Google Apps Script Web App URL
+      const googleScriptURL = 'https://script.google.com/macros/s/AKfycbx7sICU7jVLj9F0_uoYAhu8o54EOmzlPP9LJDrBGei4-puYs5fycQLmkLZhWOG4fLt7wA/exec';
+
+      fetch(googleScriptURL, {method: 'POST', body: postData})
+        .then(r => r.json())
+        .then(res => {
+          if (res.result === 'success') {
+            alert('Form submitted successfully!');
+            form.reset();
+            if (nameInput) {
+  nameInput.disabled = true;
+  nameInput.required = false;
+}
+if (qtyInput) {
+  qtyInput.disabled = true;
+  qtyInput.required = false;
+}
+            backToDepartment();
+          } else {
+            alert('Submission error: ' + res.error);
+          }
+        })
+        .catch(e => alert('Failed to submit: ' + e.message));
+    }
+
+    // Initialize page on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', () => {
+  initChoices();
+  setupAutoTotalTime('fabric');
+  setupAutoTotalTime('cutting');
+  setupAutoTotalTime('sewing-jkt');
+  setupAutoTotalTime('sewing-trs');
+  setupAutoTotalTime('pressing');
+  setupAutoTotalTime('utility');
+});
+  </script>
+
+</body>
+</html>
